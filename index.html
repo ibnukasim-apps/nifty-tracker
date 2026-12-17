@@ -511,6 +511,13 @@
     }
 
     /* Standalone Intraday Log List */
+    .id-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     .id-log-list {
       margin-top: 12px;
       display: flex;
@@ -529,6 +536,11 @@
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
+    }
+
+    .id-log-item.open-pos {
+      border-left: 4px solid var(--violet);
+      background: #faf5ff;
     }
 
     .id-log-meta {
@@ -953,10 +965,10 @@
       </div>
     </div>
 
-    <!-- One-Sided Intraday Trade Section (Hidden by default on open) -->
+    <!-- Multi-Position One-Sided Intraday Trade Section (Hidden by default on open) -->
     <div class="card">
       <div class="sec-head">
-        <h2>Intraday Trade (Cash — One-Sided / SL Break-Even)</h2>
+        <h2>Intraday Trade (Cash — Multi Open / Opposite Close)</h2>
         <button type="button" class="toggle-btn" onclick="toggleSection('secStandaloneId', this)">Show</button>
       </div>
       <div class="sec-body hidden" id="secStandaloneId">
@@ -964,7 +976,7 @@
           <div class="grid-form">
             <div class="field">
               <label for="sidSymbol">Stock Name</label>
-              <input type="text" id="sidSymbol" placeholder="TATAMOTORS" required />
+              <input type="text" id="sidSymbol" placeholder="PAYTM" required />
             </div>
             <div class="field">
               <label for="sidDate">Date</label>
@@ -973,8 +985,8 @@
             <div class="field">
               <label for="sidSide">Entry Side (ആദ്യം ചെയ്തത്)</label>
               <select id="sidSide">
-                <option value="BUY">BUY First (വാങ്ങിയിട്ട് വിൽക്കും)</option>
                 <option value="SELL">SELL First (വിറ്റിട്ട് തിരിച്ചു വാങ്ങും)</option>
+                <option value="BUY">BUY First (വാങ്ങിയിട്ട് വിൽക്കും)</option>
               </select>
             </div>
             <div class="field">
@@ -982,11 +994,11 @@
               <input type="number" id="sidQty" min="1" step="1" placeholder="10" required />
             </div>
             <div class="field">
-              <label for="sidEntryPrice" id="sidEntryPriceLabel">Buy Price (₹)</label>
-              <input type="number" id="sidEntryPrice" min="0.01" step="0.01" placeholder="800.00" required />
+              <label for="sidEntryPrice" id="sidEntryPriceLabel">Sell Price (₹ - ആദ്യം വിറ്റ വില)</label>
+              <input type="number" id="sidEntryPrice" min="0.01" step="0.01" placeholder="1900.00" required />
             </div>
             <div class="field">
-              <label for="sidExitPrice" id="sidExitPriceLabel">Exit / Sell Price (₹ - Optional)</label>
+              <label for="sidExitPrice" id="sidExitPriceLabel">Opposite Price (₹ - Optional)</label>
               <input type="number" id="sidExitPrice" min="0.01" step="0.01" placeholder="പിന്നീട് നൽകാം" />
             </div>
           </div>
@@ -994,7 +1006,7 @@
           <div class="calc-strip" id="sidCalcStrip"></div>
 
           <div class="btn-group">
-            <button type="submit" class="btn-violet" id="sidSubmitBtn">+ Save Open Intraday</button>
+            <button type="submit" class="btn-violet" id="sidSubmitBtn">+ Add Open SELL Position</button>
           </div>
         </form>
 
@@ -1061,6 +1073,30 @@
   </div>
 
   <!-- Modals -->
+
+  <!-- Close Open Intraday with Opposite Entry Modal -->
+  <div class="modal-bg" id="closeIdModal" onclick="bgClose(event, 'closeIdModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="closeIdTitle">🔄 Close Intraday Position</h3>
+        <button type="button" class="modal-close-x" onclick="closeModal('closeIdModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box" id="closeIdInfo"></div>
+        <form id="closeIdForm">
+          <input type="hidden" id="closeIdTarget" />
+          <div class="modal-field">
+            <label for="closeIdOppPrice" id="closeIdOppLabel">Opposite Price (₹)</label>
+            <input type="number" id="closeIdOppPrice" min="0.01" step="0.01" required />
+          </div>
+          <div class="info-box" id="closeIdPreview"></div>
+          <div class="btn-group">
+            <button type="submit" class="btn-green" id="closeIdSubmitBtn">Opposite Entry നൽകി ക്ലോസ് ചെയ്യുക</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Live CMP Fetch Modal -->
   <div class="modal-bg" id="liveCmpModal" onclick="bgClose(event, 'liveCmpModal')">
@@ -1301,8 +1337,8 @@
 
     function getStartOfWeekISO(refDateStr) {
       const base = refDateStr ? new Date(refDateStr + "T00:00:00") : new Date();
-      const day = base.getDay(); // 0=Sun, 1=Mon
-      const diff = day === 0 ? -6 : 1 - day; // Monday start
+      const day = base.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
       const mon = new Date(base);
       mon.setDate(base.getDate() + diff);
       return mon.toISOString().split("T")[0];
@@ -1405,7 +1441,6 @@
       return Number((stt + txn + sebi + gst).toFixed(2));
     }
 
-    // Intraday one-sided break-even calculation (no-loss exit price)
     function calcIntradayBreakEven(side, qty, entryPrice) {
       const q = Number(qty) || 0;
       const p = Number(entryPrice) || 0;
@@ -1415,7 +1450,6 @@
       let be = p;
 
       if (side === "SELL") {
-        // Sold first at p, need to buy back at lower price be so (p - be)*q >= charges
         const approxChg = calcIntradayCharges(entryAmt, entryAmt);
         be = Math.max(0.01, p - (approxChg / q));
         for (let i = 0; i < 3; i++) {
@@ -1424,7 +1458,6 @@
         }
         return { breakEven: be, estCharges: calcIntradayCharges(entryAmt, be * q) };
       } else {
-        // Bought first at p, need to sell at higher price be so (be - p)*q >= charges
         const approxChg = calcIntradayCharges(entryAmt, entryAmt);
         be = p + (approxChg / q);
         for (let i = 0; i < 3; i++) {
@@ -1469,7 +1502,6 @@
         buyCharges += c;
       });
 
-      // Actual average buy price (from bought lots)
       const actualAvgBuy = totalQty > 0 ? baseBuy / totalQty : 0;
 
       const buybacks = t.buybacks || [];
@@ -1724,18 +1756,18 @@
       updateBuyStrip();
     });
 
-    // One-Sided Intraday Section with Break-Even SL preview
+    // Multi-Position One-Sided Intraday Logic
     function updateSidLabels() {
       const side = document.getElementById("sidSide").value;
-      const exitOpen = document.getElementById("sidExitPrice").value.trim() !== "";
+      const hasOpp = document.getElementById("sidExitPrice").value.trim() !== "";
       if (side === "SELL") {
         document.getElementById("sidEntryPriceLabel").textContent = "Sell Price (₹ - ആദ്യം വിറ്റ വില)";
         document.getElementById("sidExitPriceLabel").textContent = "Re-buy Price (₹ - Optional)";
-        document.getElementById("sidSubmitBtn").textContent = exitOpen ? "+ Save & Close Intraday" : "+ Save Open SELL (SL BE)";
+        document.getElementById("sidSubmitBtn").textContent = hasOpp ? "+ Save & Close SELL" : "+ Add Open SELL Position";
       } else {
         document.getElementById("sidEntryPriceLabel").textContent = "Buy Price (₹ - ആദ്യം വാങ്ങിയ വില)";
         document.getElementById("sidExitPriceLabel").textContent = "Sell Price (₹ - Optional)";
-        document.getElementById("sidSubmitBtn").textContent = exitOpen ? "+ Save & Close Intraday" : "+ Save Open BUY (SL BE)";
+        document.getElementById("sidSubmitBtn").textContent = hasOpp ? "+ Save & Close BUY" : "+ Add Open BUY Position";
       }
     }
 
@@ -1771,7 +1803,7 @@
           <div class="calc-item"><span>Break-Even (SL Point)</span><strong style="color:var(--amber)">₹${beInfo.breakEven.toFixed(2)}</strong></div>
           <div class="calc-item"><span>No-Loss Rule</span><strong>${qty > 0 && entryP > 0 ? slHint : "—"}</strong></div>
           <div class="calc-item"><span>Est. Round Charges</span><strong>${fmt(beInfo.estCharges)}</strong></div>
-          <div class="calc-item"><span>Status</span><strong>${qty > 0 && entryP > 0 ? "Ready (Open)" : "Enter Qty & Price"}</strong></div>
+          <div class="calc-item"><span>Mode</span><strong>Multi Open Ready</strong></div>
         `;
       }
     }
@@ -1816,7 +1848,6 @@
           status: "CLOSED"
         });
       } else {
-        // Save as OPEN one-sided position with calculated break-even price
         state.standaloneIntraday.unshift({
           id: Date.now().toString(),
           symbol,
@@ -1840,6 +1871,69 @@
       updateSidStrip();
     });
 
+    function openCloseIdModal(id) {
+      const item = state.standaloneIntraday.find(x => x.id === id);
+      if (!item) return;
+      const side = item.side || "BUY";
+      const oppLabel = side === "SELL" ? "Re-buy Price (തിരിച്ചു വാങ്ങിയ വില ₹)" : "Sell Price (വിറ്റ വില ₹)";
+      const beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven;
+
+      document.getElementById("closeIdTarget").value = item.id;
+      document.getElementById("closeIdTitle").textContent = `🔄 Close ${item.symbol} (${side})`;
+      document.getElementById("closeIdOppLabel").textContent = oppLabel;
+      document.getElementById("closeIdOppPrice").value = "";
+      document.getElementById("closeIdInfo").innerHTML =
+        `<strong>${item.symbol}</strong> • Side: <strong>${side}</strong> • Qty: <strong>${item.qty}</strong> • Entry: <strong>₹${Number(item.entryPrice).toFixed(2)}</strong> • Break-Even: <strong>₹${beVal.toFixed(2)}</strong>`;
+      updateCloseIdPreview();
+      document.getElementById("closeIdModal").classList.add("open");
+    }
+
+    function updateCloseIdPreview() {
+      const id = document.getElementById("closeIdTarget").value;
+      const item = state.standaloneIntraday.find(x => x.id === id);
+      if (!item) return;
+      const side = item.side || "BUY";
+      const oppP = parseFloat(document.getElementById("closeIdOppPrice").value) || 0;
+      if (oppP <= 0) {
+        document.getElementById("closeIdPreview").innerHTML = "Opposite വില നൽകുമ്പോൾ Net P&amp;L കാണാം.";
+        return;
+      }
+      const buyAmt = side === "BUY" ? item.entryPrice * item.qty : oppP * item.qty;
+      const sellAmt = side === "BUY" ? oppP * item.qty : item.entryPrice * item.qty;
+      const chg = calcIntradayCharges(sellAmt, buyAmt);
+      const net = (side === "BUY" ? (oppP - item.entryPrice) * item.qty : (item.entryPrice - oppP) * item.qty) - chg;
+      const cls = net > 0 ? "profit" : net < 0 ? "loss" : "";
+      document.getElementById("closeIdPreview").innerHTML =
+        `Est. Charges: <strong>${fmt(chg)}</strong> • Net P&amp;L: <span class="${cls}">${fmt(net)}</span>`;
+    }
+
+    document.getElementById("closeIdOppPrice").addEventListener("input", updateCloseIdPreview);
+
+    document.getElementById("closeIdForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("closeIdTarget").value;
+      const oppPrice = parseFloat(document.getElementById("closeIdOppPrice").value);
+      const idx = state.standaloneIntraday.findIndex(x => x.id === id);
+      if (idx === -1 || !oppPrice || oppPrice <= 0) return;
+
+      const item = state.standaloneIntraday[idx];
+      const side = item.side || "BUY";
+      const buyAmt = side === "BUY" ? item.entryPrice * item.qty : oppPrice * item.qty;
+      const sellAmt = side === "BUY" ? oppPrice * item.qty : item.entryPrice * item.qty;
+      const charges = calcIntradayCharges(sellAmt, buyAmt);
+      const netPnl = (side === "BUY" ? (oppPrice - item.entryPrice) * item.qty : (item.entryPrice - oppP) * item.qty) - charges;
+
+      item.exitPrice = oppPrice;
+      item.charges = charges;
+      item.netPnl = netPnl;
+      item.status = "CLOSED";
+
+      state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) + netPnl;
+      saveState();
+      closeModal("closeIdModal");
+      renderAll();
+    });
+
     function closeStandaloneId(id) {
       const idx = state.standaloneIntraday.findIndex(x => x.id === id);
       if (idx === -1) return;
@@ -1847,7 +1941,7 @@
       const inp = document.getElementById(`sid-exit-${id}`);
       const exitPrice = parseFloat(inp?.value);
       if (!exitPrice || exitPrice <= 0) {
-        alert("ക്ലോസ് ചെയ്യാൻ Exit Price നൽകുക.");
+        alert("ക്ലോസ് ചെയ്യാൻ Opposite / Exit വില നൽകുക.");
         return;
       }
 
@@ -2600,7 +2694,6 @@
 
       const wk = computeWeeklyRealizedPnl();
 
-      // Top Hero Box
       document.getElementById("sumHolding").textContent = fmt(openHold);
       document.getElementById("sumHoldingPct").textContent =
         netInvested > 0 ? `${((openHold / netInvested) * 100).toFixed(1)}% Deployed` : "Active Holding";
@@ -2632,7 +2725,6 @@
       const chgPct = baseForPct > 0 ? (totalChargesAll / baseForPct) * 100 : 0;
       document.getElementById("sumChargesPct").textContent = `${chgPct.toFixed(2)}%`;
 
-      // Fund Summary Section
       document.getElementById("fundDeposited").textContent = fmt(dep);
       document.getElementById("fundWithdraw").textContent = fmt(wdr);
       document.getElementById("fundHolding").textContent = fmt(openHold);
@@ -2702,42 +2794,60 @@
         return;
       }
 
-      wrap.innerHTML = state.standaloneIntraday.map(item => {
-        const side = item.side || "BUY";
-        const isOpen = item.status === "OPEN";
-        const beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven;
+      const openItems = state.standaloneIntraday.filter(x => x.status === "OPEN");
+      const closedItems = state.standaloneIntraday.filter(x => x.status !== "OPEN");
 
-        if (isOpen) {
+      let html = "";
+
+      if (openItems.length) {
+        html += `<div class="id-group-title">Open Intraday Positions (${openItems.length}) — Break-Even &amp; Opposite Close</div>`;
+        html += openItems.map(item => {
+          const side = item.side || "BUY";
+          const beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven;
           const slText = side === "SELL" ? `SL ≤ ₹${beVal.toFixed(2)}` : `SL ≥ ₹${beVal.toFixed(2)}`;
+          const oppPlaceholder = side === "SELL" ? "Re-buy ₹" : "Sell ₹";
+
           return `
-            <div class="id-log-item">
+            <div class="id-log-item open-pos">
               <div>
                 <strong>${item.symbol}</strong> <span class="badge badge-open">${side} OPEN</span> (${item.qty} Qty)
                 <div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} • <strong style="color:var(--amber)">Break-Even: ₹${beVal.toFixed(2)} (${slText})</strong></div>
               </div>
               <div class="id-close-box">
-                <input id="sid-exit-${item.id}" type="number" step="0.01" min="0.01" placeholder="Exit ₹" />
+                <input id="sid-exit-${item.id}" type="number" step="0.01" min="0.01" placeholder="${oppPlaceholder}" />
                 <button type="button" class="btn-green" style="padding:5px 9px; font-size:0.74rem;" onclick="closeStandaloneId('${item.id}')">Close</button>
+                <button type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.74rem;" onclick="openCloseIdModal('${item.id}')">Modal</button>
                 <button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button>
               </div>
             </div>
           `;
-        }
+        }).join("");
+      }
 
-        const cls = item.netPnl > 0 ? "profit" : item.netPnl < 0 ? "loss" : "";
-        return `
-          <div class="id-log-item">
-            <div>
-              <strong>${item.symbol}</strong> <span class="badge badge-closed">${side} CLOSED</span> (${item.qty} Qty)
-              <div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} → Exit ₹${Number(item.exitPrice).toFixed(2)} • BE ₹${beVal.toFixed(2)} • Chg ₹${Number(item.charges || 0).toFixed(2)}</div>
+      if (closedItems.length) {
+        html += `<div class="id-group-title">Closed Intraday Trades (${closedItems.length})</div>`;
+        html += closedItems.map(item => {
+          const side = item.side || "BUY";
+          const beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven;
+          const cls = item.netPnl > 0 ? "profit" : item.netPnl < 0 ? "loss" : "";
+          const oppName = side === "SELL" ? "Re-buy" : "Sell";
+
+          return `
+            <div class="id-log-item">
+              <div>
+                <strong>${item.symbol}</strong> <span class="badge badge-closed">${side} CLOSED</span> (${item.qty} Qty)
+                <div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} → ${oppName} ₹${Number(item.exitPrice).toFixed(2)} • BE ₹${beVal.toFixed(2)} • Chg ₹${Number(item.charges || 0).toFixed(2)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="${cls}">${fmt(item.netPnl)}</span>
+                <button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button>
+              </div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="${cls}">${fmt(item.netPnl)}</span>
-              <button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      }
+
+      wrap.innerHTML = html;
     }
 
     function renderHoldingsCards(skipIfFocused = false) {
