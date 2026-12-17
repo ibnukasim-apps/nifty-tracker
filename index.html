@@ -603,28 +603,74 @@
       font-size: 1.05rem;
     }
 
-    .fund-history-box {
+    /* 4-Category Collapsible Breakdown List */
+    .breakdown-box {
       margin-top: 12px;
       border-top: 1px solid #e2e8f0;
       padding-top: 10px;
     }
 
-    .fund-history-title {
+    .breakdown-title {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .fund-log-list {
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .cat-head {
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .cat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .cat-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cat-body {
+      padding: 8px 11px 10px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
+    .cat-body.hidden {
+      display: none;
+    }
+
     .fund-log-item {
       background: var(--surface-alt);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 7px 10px;
       display: flex;
@@ -980,9 +1026,10 @@
           <button type="button" class="btn-secondary" onclick="openFundModal('AMC')">🧾 Add AMC / Charge</button>
         </div>
 
-        <div class="fund-history-box">
-          <div class="fund-history-title">Deposit &amp; Withdraw History</div>
-          <div class="fund-log-list" id="fundHistoryList"></div>
+        <!-- 4-Category Collapsible List -->
+        <div class="breakdown-box">
+          <div class="breakdown-title">Records &amp; Charges List (ആവശ്യമുള്ള വിഭാഗം തുറന്നു കാണാം)</div>
+          <div class="cat-list" id="categoryBreakdownList"></div>
         </div>
       </div>
     </div>
@@ -1217,6 +1264,13 @@
 
     let state = loadState();
     let collapsedCards = {};
+    // All 4 categories collapsed by default so they show only when needed
+    let openCategories = {
+      deposit: false,
+      withdraw: false,
+      amc: false,
+      brokerage: false
+    };
 
     const today = () => new Date().toISOString().split("T")[0];
     document.getElementById("buyDate").value = today();
@@ -1231,6 +1285,7 @@
             trades: Array.isArray(raw.trades) ? raw.trades : [],
             standaloneIntraday: Array.isArray(raw.standaloneIntraday) ? raw.standaloneIntraday : [],
             fundLogs: Array.isArray(raw.fundLogs) ? raw.fundLogs : [],
+            amcLogs: Array.isArray(raw.amcLogs) ? raw.amcLogs : [],
             funds: {
               deposited: Number(raw.funds?.deposited) || 0,
               withdraw: Number(raw.funds?.withdraw) || 0,
@@ -1244,6 +1299,7 @@
         trades: [],
         standaloneIntraday: [],
         fundLogs: [],
+        amcLogs: [],
         funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 }
       };
     }
@@ -1277,6 +1333,11 @@
     function toggleCardDetails(id) {
       collapsedCards[id] = !collapsedCards[id];
       renderHoldingsCards();
+    }
+
+    function toggleCategory(catKey) {
+      openCategories[catKey] = !openCategories[catKey];
+      renderCategoryBreakdown();
     }
 
     // Zerodha Charge Calculators
@@ -1937,8 +1998,9 @@
       document.getElementById("fundNote").value = "";
       document.getElementById("fundDate").value = today();
       document.getElementById("fundDateWrap").style.display =
-        (type === "DEPOSIT" || type === "WITHDRAW") ? "block" : "none";
-      document.getElementById("fundNoteWrap").style.display = "none";
+        (type === "DEPOSIT" || type === "WITHDRAW" || type === "AMC") ? "block" : "none";
+      document.getElementById("fundNoteWrap").style.display =
+        (type === "AMC" || type === "DEPOSIT" || type === "WITHDRAW") ? "block" : "none";
 
       if (type === "SET_UNUSED") {
         document.getElementById("fundModalTitle").textContent = "💰 Set Zerodha Unused Cash";
@@ -1964,7 +2026,6 @@
         document.getElementById("fundModalInfo").innerHTML =
           `Zerodha ഈടാക്കുന്ന AMC അല്ലെങ്കിൽ മറ്റ് ഫീസുകൾ ഇവിടെ ചേർക്കാം. ഇത് Total Charges-ൽ കൂടുകയും Unused Cash-ൽ നിന്ന് കുറയുകയും ചെയ്യും.`;
         document.getElementById("fundAmountLabel").textContent = "Charge തുക (₹)";
-        document.getElementById("fundNoteWrap").style.display = "block";
         document.getElementById("fundSubmitBtn").textContent = "+ Add Charge";
       }
       document.getElementById("fundModal").classList.add("open");
@@ -2003,6 +2064,12 @@
       } else if (type === "AMC") {
         state.funds.otherCharges = (Number(state.funds.otherCharges) || 0) + amt;
         state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) - amt;
+        state.amcLogs.unshift({
+          id: Date.now().toString(),
+          date: entryDate,
+          amount: amt,
+          note: note || "AMC Charge"
+        });
       }
 
       saveState();
@@ -2030,30 +2097,224 @@
       renderSummaryAndFunds();
     }
 
-    function renderFundHistory() {
-      const wrap = document.getElementById("fundHistoryList");
-      if (!state.fundLogs.length) {
-        wrap.innerHTML = `<div style="font-size:0.76rem; color:#64748b;">No deposit/withdraw logs recorded yet.</div>`;
-        return;
-      }
+    function deleteAmcLog(logId) {
+      const idx = state.amcLogs.findIndex(x => x.id === logId);
+      if (idx === -1) return;
+      if (!confirm("ഈ AMC എൻട്രി നീക്കം ചെയ്യണോ? (ബാലൻസ് തനിയെ അഡ്ജസ്റ്റ് ആകും)")) return;
 
-      wrap.innerHTML = state.fundLogs.map(item => {
-        const isDep = item.type === "DEPOSIT";
-        const cls = isDep ? "profit" : "loss";
-        const sign = isDep ? "+" : "-";
-        return `
+      const item = state.amcLogs[idx];
+      const amt = Number(item.amount) || 0;
+      state.funds.otherCharges = Math.max(0, (Number(state.funds.otherCharges) || 0) - amt);
+      state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) + amt;
+
+      state.amcLogs.splice(idx, 1);
+      saveState();
+      renderSummaryAndFunds();
+    }
+
+    function getBrokerageBreakdown() {
+      const items = [];
+      let total = 0;
+
+      state.trades.forEach(t => {
+        const c = computeTrade(t);
+        if (c.buyCharges > 0) {
+          total += c.buyCharges;
+          items.push({
+            title: `${t.symbol} • Buy Charges`,
+            sub: `${t.buyDate} • ${c.totalQty} Qty`,
+            amount: c.buyCharges
+          });
+        }
+        if (c.bbCharges > 0) {
+          total += c.bbCharges;
+          items.push({
+            title: `${t.symbol} • Holding Intraday Charges`,
+            sub: `Buyback / Intraday`,
+            amount: c.bbCharges
+          });
+        }
+        if (c.sellCharges > 0) {
+          total += c.sellCharges;
+          items.push({
+            title: `${t.symbol} • Sell Charges`,
+            sub: t.sellDate || "Final Sell",
+            amount: c.sellCharges
+          });
+        }
+        if (c.dpCharges > 0) {
+          total += c.dpCharges;
+          items.push({
+            title: `${t.symbol} • DP Charges`,
+            sub: t.sellDate || "Final Sell",
+            amount: c.dpCharges
+          });
+        }
+      });
+
+      state.standaloneIntraday.forEach(sid => {
+        const chg = Number(sid.charges) || 0;
+        if (chg > 0) {
+          total += chg;
+          items.push({
+            title: `${sid.symbol} • Intraday Charges`,
+            sub: `${sid.date} • ${sid.qty} Qty`,
+            amount: chg
+          });
+        }
+      });
+
+      return { total, items };
+    }
+
+    function renderCategoryBreakdown() {
+      const wrap = document.getElementById("categoryBreakdownList");
+      const deposits = state.fundLogs.filter(x => x.type === "DEPOSIT");
+      const withdraws = state.fundLogs.filter(x => x.type === "WITHDRAW");
+
+      const depTotal = deposits.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const wdrTotal = withdraws.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+      const amcLoggedTotal = state.amcLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const otherChg = Number(state.funds.otherCharges) || 0;
+      const legacyAmcGap = Math.max(0, otherChg - amcLoggedTotal);
+      const amcTotal = Math.max(otherChg, amcLoggedTotal);
+
+      const brok = getBrokerageBreakdown();
+
+      const depRows = deposits.length
+        ? deposits.map(item => `
+            <div class="fund-log-item">
+              <div>
+                <strong>${item.date}</strong>
+                ${item.note && item.note !== "Deposit" ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="profit">+${fmt(item.amount)}</span>
+                <button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteFundLog('${item.id}')">×</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div style="font-size:0.76rem; color:#64748b;">No deposit logs recorded yet.</div>`;
+
+      const wdrRows = withdraws.length
+        ? withdraws.map(item => `
+            <div class="fund-log-item">
+              <div>
+                <strong>${item.date}</strong>
+                ${item.note && item.note !== "Withdraw" ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="loss">-${fmt(item.amount)}</span>
+                <button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteFundLog('${item.id}')">×</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div style="font-size:0.76rem; color:#64748b;">No withdraw logs recorded yet.</div>`;
+
+      let amcRowsHtml = "";
+      if (legacyAmcGap > 0) {
+        amcRowsHtml += `
           <div class="fund-log-item">
             <div>
-              <strong>${isDep ? "Deposit" : "Withdraw"}</strong> • <span style="color:#64748b;">${item.date}</span>
+              <strong>Previous AMC / Charges</strong>
+              <div style="font-size:0.72rem; color:#64748b;">Earlier recorded balance</div>
+            </div>
+            <span class="loss">${fmt(legacyAmcGap)}</span>
+          </div>
+        `;
+      }
+      if (state.amcLogs.length) {
+        amcRowsHtml += state.amcLogs.map(item => `
+          <div class="fund-log-item">
+            <div>
+              <strong>${item.date}</strong>
               ${item.note ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="${cls}">${sign}${fmt(item.amount)}</span>
-              <button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteFundLog('${item.id}')">×</button>
+              <span class="loss">${fmt(item.amount)}</span>
+              <button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteAmcLog('${item.id}')">×</button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
+      }
+      if (!amcRowsHtml) {
+        amcRowsHtml = `<div style="font-size:0.76rem; color:#64748b;">No AMC charges recorded yet.</div>`;
+      }
+
+      const brokRows = brok.items.length
+        ? brok.items.map(item => `
+            <div class="fund-log-item">
+              <div>
+                <strong>${item.title}</strong>
+                <div style="font-size:0.72rem; color:#64748b;">${item.sub}</div>
+              </div>
+              <span class="loss">${fmt(item.amount)}</span>
+            </div>
+          `).join("")
+        : `<div style="font-size:0.76rem; color:#64748b;">No trade brokerage/charges recorded yet.</div>`;
+
+      wrap.innerHTML = `
+        <!-- 1. Deposit -->
+        <div class="cat-card">
+          <div class="cat-head">
+            <div class="cat-head-left">
+              <strong>1. Deposit</strong>
+              <span class="badge badge-open">${deposits.length}</span>
+            </div>
+            <div class="cat-head-right">
+              <span class="profit">${fmt(depTotal)}</span>
+              <button type="button" class="toggle-btn" onclick="toggleCategory('deposit')">${openCategories.deposit ? "Hide" : "Show"}</button>
+            </div>
+          </div>
+          <div class="cat-body ${openCategories.deposit ? "" : "hidden"}">${depRows}</div>
+        </div>
+
+        <!-- 2. Withdraw -->
+        <div class="cat-card">
+          <div class="cat-head">
+            <div class="cat-head-left">
+              <strong>2. Withdraw</strong>
+              <span class="badge badge-closed">${withdraws.length}</span>
+            </div>
+            <div class="cat-head-right">
+              <span class="loss">${fmt(wdrTotal)}</span>
+              <button type="button" class="toggle-btn" onclick="toggleCategory('withdraw')">${openCategories.withdraw ? "Hide" : "Show"}</button>
+            </div>
+          </div>
+          <div class="cat-body ${openCategories.withdraw ? "" : "hidden"}">${wdrRows}</div>
+        </div>
+
+        <!-- 3. AMC Charges -->
+        <div class="cat-card">
+          <div class="cat-head">
+            <div class="cat-head-left">
+              <strong>3. AMC Charges</strong>
+              <span class="badge badge-closed">${state.amcLogs.length + (legacyAmcGap > 0 ? 1 : 0)}</span>
+            </div>
+            <div class="cat-head-right">
+              <span class="loss">${fmt(amcTotal)}</span>
+              <button type="button" class="toggle-btn" onclick="toggleCategory('amc')">${openCategories.amc ? "Hide" : "Show"}</button>
+            </div>
+          </div>
+          <div class="cat-body ${openCategories.amc ? "" : "hidden"}">${amcRowsHtml}</div>
+        </div>
+
+        <!-- 4. Brokerage & Charges -->
+        <div class="cat-card">
+          <div class="cat-head">
+            <div class="cat-head-left">
+              <strong>4. Brokerage &amp; Charges</strong>
+              <span class="badge badge-open">${brok.items.length}</span>
+            </div>
+            <div class="cat-head-right">
+              <span class="loss">${fmt(brok.total)}</span>
+              <button type="button" class="toggle-btn" onclick="toggleCategory('brokerage')">${openCategories.brokerage ? "Hide" : "Show"}</button>
+            </div>
+          </div>
+          <div class="cat-body ${openCategories.brokerage ? "" : "hidden"}">${brokRows}</div>
+        </div>
+      `;
     }
 
     // Backup / Restore
@@ -2077,6 +2338,7 @@
           trades: Array.isArray(parsed.trades) ? parsed.trades : [],
           standaloneIntraday: Array.isArray(parsed.standaloneIntraday) ? parsed.standaloneIntraday : [],
           fundLogs: Array.isArray(parsed.fundLogs) ? parsed.fundLogs : [],
+          amcLogs: Array.isArray(parsed.amcLogs) ? parsed.amcLogs : [],
           funds: {
             deposited: Number(parsed.funds?.deposited) || 0,
             withdraw: Number(parsed.funds?.withdraw) || 0,
@@ -2114,6 +2376,7 @@
         trades: [],
         standaloneIntraday: [],
         fundLogs: [],
+        amcLogs: [],
         funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 }
       };
       collapsedCards = {};
@@ -2217,7 +2480,7 @@
       document.getElementById("otherChargesNote").innerHTML =
         `Other Charges / AMC: <strong>${fmt(otherChg)}</strong> • Current Account Value: <strong>${fmt(currentAccountValue)}</strong>`;
 
-      renderFundHistory();
+      renderCategoryBreakdown();
     }
 
     function renderSuperReport() {
