@@ -430,13 +430,22 @@
     .lot-line {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 6px;
-      padding: 2px 0;
+      padding: 3px 0;
       border-bottom: 1px dashed #e2e8f0;
     }
 
     .lot-line:last-child {
       border-bottom: none;
+    }
+
+    .lot-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .cmp-row {
@@ -1338,6 +1347,31 @@
       return [{ date: t.buyDate || "—", qty: Number(t.qty) || 0, price: Number(t.buyPrice) || 0, charges: Number(t.buyCharges) || 0 }];
     }
 
+    function buildLotsHtml(t, c) {
+      const closed = t.status === "CLOSED";
+      const lotsHtml = c.lots.map((l, i) => {
+        const lotPrice = Number(l.price || 0);
+        let diffHtml = `<span class="badge badge-closed">—</span>`;
+        if (!closed && c.cmp !== null && c.cmp > 0 && lotPrice > 0) {
+          const diffPct = ((c.cmp - lotPrice) / lotPrice) * 100;
+          const diffCls = diffPct > 0 ? "profit" : diffPct < 0 ? "loss" : "";
+          diffHtml = `<span class="${diffCls}">${fmtPct(diffPct)}</span>`;
+        }
+        return `
+          <div class="lot-line">
+            <span>#${i + 1} • ${l.date || "—"} • <strong>${l.qty} Qty</strong></span>
+            <span class="lot-right">
+              <span>@ <strong>₹${lotPrice.toFixed(2)}</strong></span>
+              ${diffHtml}
+              ${Number(l.charges) > 0 ? `<small>(Chg ₹${Number(l.charges).toFixed(2)})</small>` : ""}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      return `<div class="lots-title">Buy Lots History (${c.lots.length}) — vs CMP</div>${lotsHtml}`;
+    }
+
     function getBuybackNet(bb, totalQty) {
       if (bb.mode === "DIRECT" || (bb.directNetPnl !== undefined && bb.directNetPnl !== null)) return Number(bb.directNetPnl) || 0;
       return ((Number(bb.sellPrice) || 0) - (Number(bb.rebuyPrice) || 0)) * totalQty - (Number(bb.charges) || 0);
@@ -2009,11 +2043,12 @@
         const activeId = document.activeElement.dataset.cmpInput || document.activeElement.dataset.tslInput;
         const t = state.trades.find(x => x.id === activeId);
         if (t) {
-          const c = computeTrade(t), target = document.getElementById(`live-pnl-${activeId}`), mini = document.getElementById(`mini-pnl-${activeId}`), alertBox = document.getElementById(`alert-${activeId}`), cardEl = document.getElementById(`card-${activeId}`);
+          const c = computeTrade(t), target = document.getElementById(`live-pnl-${activeId}`), mini = document.getElementById(`mini-pnl-${activeId}`), alertBox = document.getElementById(`alert-${activeId}`), cardEl = document.getElementById(`card-${activeId}`), lotsBox = document.getElementById(`lots-${activeId}`);
           let txt = `ID: ${fmt(c.bbNetPnl)}`, cls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : "";
           if (c.unrealizedPnl !== null) { cls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; txt = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; }
           if (target) { target.className = cls; target.textContent = txt; }
           if (mini) { mini.className = "hc-mini-pnl " + cls; mini.textContent = txt; }
+          if (lotsBox) lotsBox.innerHTML = buildLotsHtml(t, c);
           if (cardEl) { cardEl.classList.remove("target-hit", "sl-hit"); if (c.alertStatus === "TARGET") cardEl.classList.add("target-hit"); if (c.alertStatus === "SL") cardEl.classList.add("sl-hit"); }
           if (alertBox) {
             if (c.alertStatus === "TARGET") { alertBox.style.display = "block"; alertBox.className = "alert-banner target"; alertBox.textContent = `🎯 Target Price (₹${c.targetPrice}) Achieved!`; }
@@ -2032,13 +2067,6 @@
         let pnlText = `ID: ${fmt(c.bbNetPnl)}`, pnlCls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : "";
         if (closed && c.totalPnl !== null) { pnlCls = c.totalPnl > 0 ? "profit" : c.totalPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.totalPnl)} (${fmtPct(c.totalPct)})`; }
         else if (!closed && c.unrealizedPnl !== null) { pnlCls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; }
-
-        const lotsHtml = c.lots.map((l, i) => `
-          <div class="lot-line">
-            <span>#${i + 1} • ${l.date || "—"} • <strong>${l.qty} Qty</strong></span>
-            <span>@ <strong>₹${Number(l.price || 0).toFixed(2)}</strong>${Number(l.charges) > 0 ? ` <small>(Chg ₹${Number(l.charges).toFixed(2)})</small>` : ""}</span>
-          </div>
-        `).join("");
 
         return `
           <div class="holding-card ${c.alertStatus === "TARGET" ? "target-hit" : c.alertStatus === "SL" ? "sl-hit" : ""}" id="card-${t.id}">
@@ -2061,9 +2089,8 @@
                 <div><span>Break-Even</span><strong>${closed ? "—" : fmt(c.breakEvenPrice)}</strong></div>
                 <div><span>Current P&amp;L</span><strong id="live-pnl-${t.id}" class="${pnlCls}">${pnlText}</strong></div>
               </div>
-              <div class="lots-box">
-                <div class="lots-title">Buy Lots History (${c.lots.length})</div>
-                ${lotsHtml}
+              <div class="lots-box" id="lots-${t.id}">
+                ${buildLotsHtml(t, c)}
               </div>
               ${!closed ? `
                 <div class="cmp-row"><label for="cmp-${t.id}">CMP (നിലവിലെ വില ₹)</label><input id="cmp-${t.id}" data-cmp-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.cmp !== null ? c.cmp : ""}" oninput="updateCmp('${t.id}', this.value)" /></div>
