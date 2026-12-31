@@ -170,118 +170,25 @@
     }
 
     /* Simple App-style Watchlist */
-    .wl-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .wl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .wl-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 8px;
-    }
-
-    .wl-row input {
-      width: 100%;
-      padding: 6px 7px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      background: #ffffff;
-      min-width: 0;
-    }
-
-    .wl-row input.wl-sym {
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .wl-row input.wl-cmp {
-      font-weight: 700;
-      text-align: right;
-      border-color: var(--primary);
-    }
-
-    .wl-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .wl-tag {
-      font-size: 0.64rem;
-      font-weight: 800;
-      text-align: center;
-      border-radius: 5px;
-      padding: 1px 4px;
-      line-height: 1.25;
-      min-height: 15px;
-    }
-
+    .wl-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.76rem; color: var(--muted); }
+    .wl-list { display: flex; flex-direction: column; gap: 7px; }
+    .wl-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr auto; gap: 6px; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px; }
+    .wl-row input { width: 100%; padding: 6px 7px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; background: #ffffff; min-width: 0; }
+    .wl-row input.wl-sym { font-weight: 700; text-transform: uppercase; }
+    .wl-row input.wl-cmp { font-weight: 700; text-align: right; border-color: var(--primary); }
+    .wl-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .wl-tag { font-size: 0.64rem; font-weight: 800; text-align: center; border-radius: 5px; padding: 1px 4px; line-height: 1.25; min-height: 15px; }
     .wl-buy { background: var(--green-bg); color: var(--green); }
     .wl-sell { background: var(--red-bg); color: var(--red); }
     .wl-neu { background: #e2e8f0; color: var(--muted); }
-
     .wl-cell.is-buy input { border-color: var(--green); background: #f0fdf4; color: var(--green); font-weight: 700; }
     .wl-cell.is-sell input { border-color: var(--red); background: #fef2f2; color: var(--red); font-weight: 700; }
+    .wl-del { background: transparent; color: var(--red); font-size: 1rem; padding: 4px 6px; line-height: 1; }
 
-    .wl-del {
-      background: transparent;
-      color: var(--red);
-      font-size: 1rem;
-      padding: 4px 6px;
-      line-height: 1;
-    }
-
-    .report-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .report-table th {
-      background: #f1f5f9;
-      color: var(--muted);
-      font-weight: 700;
-      padding: 7px 4px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      word-wrap: break-word;
-    }
-
-    .report-table td {
-      padding: 7px 4px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
-      word-wrap: break-word;
-    }
-
-    .col-sym { width: 22%; }
-    .col-qty { width: 10%; }
-    .col-prc { width: 22%; }
-    .col-be  { width: 18%; }
-    .col-pnl { width: 28%; }
-
+    .report-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .report-table th { background: #f1f5f9; color: var(--muted); font-weight: 700; padding: 7px 4px; text-align: left; border-bottom: 1px solid var(--border); word-wrap: break-word; }
+    .report-table td { padding: 7px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; word-wrap: break-word; }
+    .col-sym { width: 22%; } .col-qty { width: 10%; } .col-prc { width: 22%; } .col-be { width: 18%; } .col-pnl { width: 28%; }
     .report-lots-row td { background: #f8fafc; padding: 8px 10px; }
     .report-lots-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px; font-size: 0.74rem; }
     .report-lots-title { font-weight: 700; color: var(--muted); margin-bottom: 4px; }
@@ -290,109 +197,42 @@
     .lot-right { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
     .filters { display: flex; gap: 8px; margin-bottom: 10px; }
-    .filters select, .filters input {
-      padding: 7px 9px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.82rem;
-      flex: 1 1 50%;
-      min-width: 0;
-    }
+    .filters select, .filters input { padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); color: var(--text); font-size: 0.82rem; flex: 1 1 50%; min-width: 0; }
 
     .holding-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 720px) { .holding-list { grid-template-columns: repeat(2, 1fr); } }
-
-    .holding-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
+    .holding-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; padding: 11px; transition: border-color 0.2s ease, background-color 0.2s ease; }
     .holding-card.target-hit { border: 2px solid var(--green); background: #f0fdf4; }
     .holding-card.sl-hit { border: 2px solid var(--red); background: #fef2f2; }
-
     .hc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .hc-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
     .hc-symbol { font-size: 0.98rem; font-weight: 700; }
-
     .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
     .badge-open { background: #e0f2fe; color: #0369a1; }
     .badge-closed { background: #e2e8f0; color: #334155; }
     .badge-target { background: var(--green-bg); color: var(--green); }
     .badge-sl { background: var(--red-bg); color: var(--red); }
-
     .hc-mini-pnl { font-size: 0.78rem; font-weight: 700; }
     .hc-details { margin-top: 9px; }
     .hc-details.hidden { display: none; }
-
-    .hc-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 9px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-    }
+    .hc-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 9px; margin-bottom: 8px; font-size: 0.8rem; }
     .hc-metrics span { display: block; font-size: 0.7rem; color: var(--muted); }
-
-    .cmp-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 9px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-    }
+    .cmp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 9px; margin-bottom: 8px; font-size: 0.78rem; }
     .cmp-row label { font-weight: 700; color: var(--muted); }
     .cmp-row input { width: 110px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem; font-weight: 600; text-align: right; }
-
     .tsl-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 8px; }
-    .tsl-box {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 5px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.74rem;
-    }
+    .tsl-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.74rem; }
     .tsl-box label { font-weight: 700; color: var(--muted); white-space: nowrap; }
     .tsl-box input { width: 78px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.78rem; font-weight: 600; text-align: right; }
-
     .alert-banner { font-size: 0.75rem; font-weight: 700; padding: 5px 8px; border-radius: 7px; margin-bottom: 8px; }
     .alert-banner.target { background: var(--green-bg); color: var(--green); }
     .alert-banner.sl { background: var(--red-bg); color: var(--red); }
-
     .hc-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; }
     .hc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .id-group-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
     .id-log-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .id-log-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-    }
+    .id-log-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
     .id-log-item.open-pos { border-left: 4px solid var(--violet); background: #faf5ff; }
     .id-log-meta { font-size: 0.72rem; color: var(--muted); }
     .id-close-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -404,31 +244,39 @@
     .fund-box span { display: block; font-size: 0.73rem; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
     .fund-box strong { font-size: 1rem; color: var(--text); }
 
-    .closed-stats-bar {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-    }
-
-    .overall-banner {
+    /* Cash Break-Even Report */
+    .be-card {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 10px;
     }
+    .be-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .be-head strong { font-size: 0.92rem; color: var(--primary-dark); }
+    .be-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 640px) { .be-metrics { grid-template-columns: repeat(4, 1fr); } }
+    .be-metrics div { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px; }
+    .be-metrics span { display: block; font-size: 0.69rem; color: var(--muted); }
+    .be-bar-wrap { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .be-bar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .be-bar-fill.done { background: var(--green); }
+
+    .closed-stats-bar { background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; margin-bottom: 10px; }
+    .overall-banner { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .overall-banner span { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
     .overall-banner strong { font-size: 1.05rem; }
 
@@ -441,49 +289,17 @@
     .cat-head-right { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; }
     .cat-body { padding: 8px 11px 10px; border-top: 1px solid #e2e8f0; background: #ffffff; display: flex; flex-direction: column; gap: 6px; }
     .cat-body.hidden { display: none; }
-    .fund-log-item {
-      background: var(--surface-alt);
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 7px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-    }
+    .fund-log-item { background: var(--surface-alt); border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; }
 
     .profit { color: var(--green); font-weight: 700; }
     .loss { color: var(--red); font-weight: 700; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-      z-index: 100;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; padding: 0; z-index: 100; }
     @media (min-width: 540px) { .modal-bg { align-items: center; padding: 16px; } }
     .modal-bg.open { display: flex; animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    .modal-card {
-      background: var(--surface);
-      border-radius: 18px 18px 0 0;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.22);
-      overflow: hidden;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .modal-card { background: var(--surface); border-radius: 18px 18px 0 0; width: 100%; max-width: 440px; box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.22); overflow: hidden; max-height: 92vh; display: flex; flex-direction: column; }
     @media (min-width: 540px) { .modal-card { border-radius: 16px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25); } }
-
     .modal-header { background: linear-gradient(135deg, #0f172a, #0284c7); color: #ffffff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
     .modal-header h3 { margin: 0; font-size: 1rem; }
     .modal-close-x { background: rgba(255, 255, 255, 0.18); color: #ffffff; border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; line-height: 1; padding: 0; cursor: pointer; }
@@ -491,16 +307,7 @@
     .info-box { background: #f1f5f9; border-left: 4px solid var(--primary); border-radius: 8px; padding: 9px 11px; font-size: 0.82rem; color: #334155; margin-bottom: 12px; }
     .modal-field { margin-bottom: 10px; }
     .modal-field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .modal-field input, .modal-field select, .modal-field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.92rem;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-    }
+    .modal-field input, .modal-field select, .modal-field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; background: var(--surface-alt); color: var(--text); font-family: inherit; }
   </style>
 </head>
 <body>
@@ -528,10 +335,7 @@
 
     <!-- Simple Watchlist -->
     <div class="card">
-      <div class="sec-head">
-        <h2>Watchlist</h2>
-        <button type="button" class="toggle-btn" onclick="toggleSection('secWatchlist', this)">Hide</button>
-      </div>
+      <div class="sec-head"><h2>Watchlist</h2><button type="button" class="toggle-btn" onclick="toggleSection('secWatchlist', this)">Hide</button></div>
       <div class="sec-body" id="secWatchlist">
         <div class="wl-bar">
           <span>CMP മുകളിൽ → <strong style="color:var(--green);">BUY</strong> • താഴെ → <strong style="color:var(--red);">SELL</strong></span>
@@ -621,7 +425,7 @@
     </div>
 
     <div class="card">
-      <div class="sec-head"><h2>Fund Summary</h2><button type="button" class="toggle-btn" onclick="toggleSection('secFund', this)">Show</button></div>
+      <div class="sec-head"><h2>Fund Summary &amp; Break-Even</h2><button type="button" class="toggle-btn" onclick="toggleSection('secFund', this)">Show</button></div>
       <div class="sec-body hidden" id="secFund">
         <div class="fund-grid">
           <div class="fund-box"><span>Deposited</span><strong id="fundDeposited">₹0.00</strong></div>
@@ -629,6 +433,10 @@
           <div class="fund-box"><span>Holding (Auto)</span><strong id="fundHolding">₹0.00</strong></div>
           <div class="fund-box"><span>Unused Cash (Zerodha)</span><strong id="fundUnused">₹0.00</strong></div>
         </div>
+
+        <!-- Cash Break-Even Report -->
+        <div class="be-card" id="cashBreakEvenReport"></div>
+
         <div class="closed-stats-bar" id="closedSummaryBar"></div>
         <div class="overall-banner"><span>Real Net P&amp;L (Total Invest vs Account Value)</span><strong id="fundOverallPnl">₹0.00 (0.00%)</strong></div>
         <div style="font-size:0.76rem; color:var(--muted); margin-bottom:10px;" id="otherChargesNote"></div>
@@ -691,16 +499,30 @@
       };
     }
 
+    function defaultArchive() {
+      return { realizedPnl: 0, charges: 0, closedCount: 0, wins: 0, losses: 0, weeklyPnl: 0, weekStart: getStartOfWeekISO(today()) };
+    }
+
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(APP_STORAGE_KEY));
         if (raw && typeof raw === "object") {
+          const arch = raw.archivedClosed || {};
           return {
             trades: Array.isArray(raw.trades) ? raw.trades : [],
             standaloneIntraday: Array.isArray(raw.standaloneIntraday) ? raw.standaloneIntraday : [],
             watchlist: Array.isArray(raw.watchlist) ? raw.watchlist.slice(0, MAX_WATCHLIST).map(normalizeWatchlistItem) : [],
             fundLogs: Array.isArray(raw.fundLogs) ? raw.fundLogs : [],
             amcLogs: Array.isArray(raw.amcLogs) ? raw.amcLogs : [],
+            archivedClosed: {
+              realizedPnl: Number(arch.realizedPnl) || 0,
+              charges: Number(arch.charges) || 0,
+              closedCount: Number(arch.closedCount) || 0,
+              wins: Number(arch.wins) || 0,
+              losses: Number(arch.losses) || 0,
+              weeklyPnl: Number(arch.weeklyPnl) || 0,
+              weekStart: arch.weekStart || getStartOfWeekISO(today())
+            },
             funds: {
               deposited: Number(raw.funds?.deposited) || 0,
               withdraw: Number(raw.funds?.withdraw) || 0,
@@ -710,7 +532,7 @@
           };
         }
       } catch {}
-      return { trades: [], standaloneIntraday: [], watchlist: [], fundLogs: [], amcLogs: [], funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 } };
+      return { trades: [], standaloneIntraday: [], watchlist: [], fundLogs: [], amcLogs: [], archivedClosed: defaultArchive(), funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 } };
     }
 
     function saveState() { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(state)); }
@@ -727,303 +549,83 @@
       return `${sign}${n.toFixed(2)}%`;
     }
 
-    function toggleSection(secId, btn) {
-      const el = document.getElementById(secId);
-      if (!el) return;
-      const isHidden = el.classList.toggle("hidden");
-      btn.textContent = isHidden ? "Show" : "Hide";
-    }
-
+    function toggleSection(secId, btn) { const el = document.getElementById(secId); if (!el) return; const isHidden = el.classList.toggle("hidden"); btn.textContent = isHidden ? "Show" : "Hide"; }
     function toggleCardDetails(id) { collapsedCards[id] = !collapsedCards[id]; renderHoldingsCards(); }
     function toggleReportLots(id) { expandedReportLots[id] = !expandedReportLots[id]; renderSuperReport(); }
     function toggleCategory(catKey) { openCategories[catKey] = !openCategories[catKey]; renderCategoryBreakdown(); }
 
-    /* Simple 2-Price Watchlist Logic */
-    function addWatchlistStock() {
-      if (state.watchlist.length >= MAX_WATCHLIST) {
-        alert(`പരമാവധി ${MAX_WATCHLIST} സ്റ്റോക്കുകൾ വരെ ചേർക്കാം.`);
-        return;
-      }
-      state.watchlist.push({
-        id: Date.now().toString() + "_" + Math.random().toString(36).slice(2, 6),
-        symbol: "",
-        p1: null,
-        p2: null,
-        cmp: null
-      });
-      saveState();
-      renderWatchlist();
-    }
+    /* Watchlist */
+    function addWatchlistStock() { if (state.watchlist.length >= MAX_WATCHLIST) { alert(`പരമാവധി ${MAX_WATCHLIST} സ്റ്റോക്കുകൾ വരെ ചേർക്കാം.`); return; } state.watchlist.push({ id: Date.now().toString() + "_" + Math.random().toString(36).slice(2, 6), symbol: "", p1: null, p2: null, cmp: null }); saveState(); renderWatchlist(); }
+    function deleteWatchlistStock(id) { state.watchlist = state.watchlist.filter(x => x.id !== id); saveState(); renderWatchlist(); }
+    function updateWatchlistSymbol(id, val) { const item = state.watchlist.find(x => x.id === id); if (!item) return; item.symbol = val.toUpperCase(); saveState(); }
+    function updateWatchlistNum(id, field, val) { const item = state.watchlist.find(x => x.id === id); if (!item) return; const num = parseFloat(val); item[field] = isNaN(num) || num <= 0 ? null : num; saveState(); refreshWatchlistRow(id); }
+    function evalPriceAgainstCmp(price, cmp) { const p = (price !== null && price !== undefined && !isNaN(Number(price)) && Number(price) > 0) ? Number(price) : null; const c = (cmp !== null && cmp !== undefined && !isNaN(Number(cmp)) && Number(cmp) > 0) ? Number(cmp) : null; if (p === null || c === null) return { state: "NONE", text: "—" }; if (c > p) return { state: "BUY", text: "BUY" }; if (c < p) return { state: "SELL", text: "SELL" }; return { state: "EQ", text: "=" }; }
+    function refreshWatchlistRow(id) { const item = state.watchlist.find(x => x.id === id); if (!item) return; ["p1", "p2"].forEach(k => { const res = evalPriceAgainstCmp(item[k], item.cmp); const cell = document.getElementById(`wl-cell-${id}-${k}`), tag = document.getElementById(`wl-tag-${id}-${k}`); if (cell) cell.className = `wl-cell ${res.state === "BUY" ? "is-buy" : res.state === "SELL" ? "is-sell" : ""}`; if (tag) { tag.className = `wl-tag ${res.state === "BUY" ? "wl-buy" : res.state === "SELL" ? "wl-sell" : "wl-neu"}`; tag.textContent = res.text; } }); }
+    function renderWatchlist() { document.getElementById("wlCount").textContent = state.watchlist.length; const wrap = document.getElementById("watchlistContainer"); if (!state.watchlist.length) { wrap.innerHTML = `<div style="text-align:center; padding:12px; font-size:0.8rem; color:#64748b;">"+ Add" അമർത്തി സ്റ്റോക്ക് ചേർക്കുക.</div>`; return; } wrap.innerHTML = state.watchlist.map(item => { const r1 = evalPriceAgainstCmp(item.p1, item.cmp), r2 = evalPriceAgainstCmp(item.p2, item.cmp); return `<div class="wl-row"><div class="wl-cell"><span class="wl-tag wl-neu">STOCK</span><input class="wl-sym" type="text" placeholder="SYMBOL" value="${item.symbol || ""}" oninput="updateWatchlistSymbol('${item.id}', this.value)" /></div><div class="wl-cell ${r1.state === "BUY" ? "is-buy" : r1.state === "SELL" ? "is-sell" : ""}" id="wl-cell-${item.id}-p1"><span class="wl-tag ${r1.state === "BUY" ? "wl-buy" : r1.state === "SELL" ? "wl-sell" : "wl-neu"}" id="wl-tag-${item.id}-p1">${r1.text}</span><input type="number" step="0.01" min="0.01" placeholder="Price 1" value="${item.p1 ?? ""}" oninput="updateWatchlistNum('${item.id}', 'p1', this.value)" /></div><div class="wl-cell ${r2.state === "BUY" ? "is-buy" : r2.state === "SELL" ? "is-sell" : ""}" id="wl-cell-${item.id}-p2"><span class="wl-tag ${r2.state === "BUY" ? "wl-buy" : r2.state === "SELL" ? "wl-sell" : "wl-neu"}" id="wl-tag-${item.id}-p2">${r2.text}</span><input type="number" step="0.01" min="0.01" placeholder="Price 2" value="${item.p2 ?? ""}" oninput="updateWatchlistNum('${item.id}', 'p2', this.value)" /></div><div class="wl-cell"><span class="wl-tag wl-neu">CMP</span><input class="wl-cmp" type="number" step="0.01" min="0.01" placeholder="CMP" value="${item.cmp ?? ""}" oninput="updateWatchlistNum('${item.id}', 'cmp', this.value)" /></div><button type="button" class="wl-del" onclick="deleteWatchlistStock('${item.id}')" title="Remove">×</button></div>`; }).join(""); }
 
-    function deleteWatchlistStock(id) {
-      state.watchlist = state.watchlist.filter(x => x.id !== id);
-      saveState();
-      renderWatchlist();
-    }
-
-    function updateWatchlistSymbol(id, val) {
-      const item = state.watchlist.find(x => x.id === id);
-      if (!item) return;
-      item.symbol = val.toUpperCase();
-      saveState();
-    }
-
-    function updateWatchlistNum(id, field, val) {
-      const item = state.watchlist.find(x => x.id === id);
-      if (!item) return;
-      const num = parseFloat(val);
-      item[field] = isNaN(num) || num <= 0 ? null : num;
-      saveState();
-      refreshWatchlistRow(id);
-    }
-
-    function evalPriceAgainstCmp(price, cmp) {
-      const p = (price !== null && price !== undefined && !isNaN(Number(price)) && Number(price) > 0) ? Number(price) : null;
-      const c = (cmp !== null && cmp !== undefined && !isNaN(Number(cmp)) && Number(cmp) > 0) ? Number(cmp) : null;
-      if (p === null || c === null) return { state: "NONE", text: "—" };
-      if (c > p) return { state: "BUY", text: "BUY" };
-      if (c < p) return { state: "SELL", text: "SELL" };
-      return { state: "EQ", text: "=" };
-    }
-
-    function refreshWatchlistRow(id) {
-      const item = state.watchlist.find(x => x.id === id);
-      if (!item) return;
-      ["p1", "p2"].forEach(k => {
-        const res = evalPriceAgainstCmp(item[k], item.cmp);
-        const cell = document.getElementById(`wl-cell-${id}-${k}`);
-        const tag = document.getElementById(`wl-tag-${id}-${k}`);
-        if (cell) cell.className = `wl-cell ${res.state === "BUY" ? "is-buy" : res.state === "SELL" ? "is-sell" : ""}`;
-        if (tag) {
-          tag.className = `wl-tag ${res.state === "BUY" ? "wl-buy" : res.state === "SELL" ? "wl-sell" : "wl-neu"}`;
-          tag.textContent = res.text;
-        }
-      });
-    }
-
-    function renderWatchlist() {
-      document.getElementById("wlCount").textContent = state.watchlist.length;
-      const wrap = document.getElementById("watchlistContainer");
-      if (!state.watchlist.length) {
-        wrap.innerHTML = `<div style="text-align:center; padding:12px; font-size:0.8rem; color:#64748b;">"+ Add" അമർത്തി സ്റ്റോക്ക് ചേർക്കുക.</div>`;
-        return;
-      }
-      wrap.innerHTML = state.watchlist.map(item => {
-        const r1 = evalPriceAgainstCmp(item.p1, item.cmp);
-        const r2 = evalPriceAgainstCmp(item.p2, item.cmp);
-        return `
-          <div class="wl-row">
-            <div class="wl-cell">
-              <span class="wl-tag wl-neu">STOCK</span>
-              <input class="wl-sym" type="text" placeholder="SYMBOL" value="${item.symbol || ""}" oninput="updateWatchlistSymbol('${item.id}', this.value)" />
-            </div>
-            <div class="wl-cell ${r1.state === "BUY" ? "is-buy" : r1.state === "SELL" ? "is-sell" : ""}" id="wl-cell-${item.id}-p1">
-              <span class="wl-tag ${r1.state === "BUY" ? "wl-buy" : r1.state === "SELL" ? "wl-sell" : "wl-neu"}" id="wl-tag-${item.id}-p1">${r1.text}</span>
-              <input type="number" step="0.01" min="0.01" placeholder="Price 1" value="${item.p1 ?? ""}" oninput="updateWatchlistNum('${item.id}', 'p1', this.value)" />
-            </div>
-            <div class="wl-cell ${r2.state === "BUY" ? "is-buy" : r2.state === "SELL" ? "is-sell" : ""}" id="wl-cell-${item.id}-p2">
-              <span class="wl-tag ${r2.state === "BUY" ? "wl-buy" : r2.state === "SELL" ? "wl-sell" : "wl-neu"}" id="wl-tag-${item.id}-p2">${r2.text}</span>
-              <input type="number" step="0.01" min="0.01" placeholder="Price 2" value="${item.p2 ?? ""}" oninput="updateWatchlistNum('${item.id}', 'p2', this.value)" />
-            </div>
-            <div class="wl-cell">
-              <span class="wl-tag wl-neu">CMP</span>
-              <input class="wl-cmp" type="number" step="0.01" min="0.01" placeholder="CMP" value="${item.cmp ?? ""}" oninput="updateWatchlistNum('${item.id}', 'cmp', this.value)" />
-            </div>
-            <button type="button" class="wl-del" onclick="deleteWatchlistStock('${item.id}')" title="Remove">×</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /* Existing calculations & helpers */
-    function calcBuyCharges(amount) {
-      if (!amount || amount <= 0) return 0;
-      const stt = amount * 0.001, stamp = amount * 0.00015, txn = amount * 0.0000307, sebi = amount * 0.000001;
-      return Number((stt + stamp + txn + sebi + (txn + sebi) * 0.18).toFixed(2));
-    }
-
-    function calcIntradayCharges(sellAmt, buyAmt) {
-      const s = Number(sellAmt) || 0, b = Number(buyAmt) || 0;
-      if (s + b <= 0) return 0;
-      const brok = Math.min(20, s * 0.0003) + Math.min(20, b * 0.0003);
-      const stt = s * 0.00025, stamp = b * 0.00003, txn = (s + b) * 0.0000307, sebi = (s + b) * 0.000001;
-      return Number((brok + stt + stamp + txn + sebi + (brok + txn + sebi) * 0.18).toFixed(2));
-    }
-
-    function calcSellChargesOnly(sellAmt) {
-      const s = Number(sellAmt) || 0;
-      if (s <= 0) return 0;
-      const stt = s * 0.001, txn = s * 0.0000307, sebi = s * 0.000001;
-      return Number((stt + txn + sebi + (txn + sebi) * 0.18).toFixed(2));
-    }
-
-    function calcIntradayBreakEven(side, qty, entryPrice) {
-      const q = Number(qty) || 0, p = Number(entryPrice) || 0;
-      if (q <= 0 || p <= 0) return { breakEven: 0, estCharges: 0 };
-      const entryAmt = p * q;
-      let be = p;
-      if (side === "SELL") {
-        be = Math.max(0.01, p - (calcIntradayCharges(entryAmt, entryAmt) / q));
-        for (let i = 0; i < 3; i++) be = Math.max(0.01, p - (calcIntradayCharges(entryAmt, be * q) / q));
-        return { breakEven: be, estCharges: calcIntradayCharges(entryAmt, be * q) };
-      }
-      be = p + (calcIntradayCharges(entryAmt, entryAmt) / q);
-      for (let i = 0; i < 3; i++) be = p + (calcIntradayCharges(be * q, entryAmt) / q);
-      return { breakEven: be, estCharges: calcIntradayCharges(be * q, entryAmt) };
-    }
-
-    function getLots(t) {
-      if (Array.isArray(t.lots) && t.lots.length) return t.lots;
-      return [{ date: t.buyDate || "—", qty: Number(t.qty) || 0, price: Number(t.buyPrice) || 0, charges: Number(t.buyCharges) || 0 }];
-    }
-
-    function buildReportLotsBox(t, c) {
-      const closed = t.status === "CLOSED";
-      const cmpLabel = (!closed && c.cmp !== null && c.cmp > 0) ? `CMP ₹${c.cmp.toFixed(2)}` : "CMP —";
-      const rows = c.lots.map((l, i) => {
-        const lotPrice = Number(l.price || 0);
-        let diffHtml = `<span class="badge badge-closed">—</span>`;
-        if (!closed && c.cmp !== null && c.cmp > 0 && lotPrice > 0) {
-          const diffPct = ((c.cmp - lotPrice) / lotPrice) * 100;
-          const diffCls = diffPct > 0 ? "profit" : diffPct < 0 ? "loss" : "";
-          diffHtml = `<span class="${diffCls}">${fmtPct(diffPct)}</span>`;
-        }
-        return `<div class="lot-line"><span>#${i + 1} • ${l.date || "—"} • <strong>${l.qty} Qty</strong></span><span class="lot-right"><span>@ <strong>₹${lotPrice.toFixed(2)}</strong></span>${diffHtml}</span></div>`;
-      }).join("");
-      return `<div class="report-lots-box"><div class="report-lots-title">${t.symbol} Buy Lots (${c.lots.length}) • ${cmpLabel}</div>${rows}</div>`;
-    }
-
-    function getBuybackNet(bb, totalQty) {
-      if (bb.mode === "DIRECT" || (bb.directNetPnl !== undefined && bb.directNetPnl !== null)) return Number(bb.directNetPnl) || 0;
-      return ((Number(bb.sellPrice) || 0) - (Number(bb.rebuyPrice) || 0)) * totalQty - (Number(bb.charges) || 0);
-    }
+    /* Charges & Calculations */
+    function calcBuyCharges(amount) { if (!amount || amount <= 0) return 0; const stt = amount * 0.001, stamp = amount * 0.00015, txn = amount * 0.0000307, sebi = amount * 0.000001; return Number((stt + stamp + txn + sebi + (txn + sebi) * 0.18).toFixed(2)); }
+    function calcIntradayCharges(sellAmt, buyAmt) { const s = Number(sellAmt) || 0, b = Number(buyAmt) || 0; if (s + b <= 0) return 0; const brok = Math.min(20, s * 0.0003) + Math.min(20, b * 0.0003); const stt = s * 0.00025, stamp = b * 0.00003, txn = (s + b) * 0.0000307, sebi = (s + b) * 0.000001; return Number((brok + stt + stamp + txn + sebi + (brok + txn + sebi) * 0.18).toFixed(2)); }
+    function calcSellChargesOnly(sellAmt) { const s = Number(sellAmt) || 0; if (s <= 0) return 0; const stt = s * 0.001, txn = s * 0.0000307, sebi = s * 0.000001; return Number((stt + txn + sebi + (txn + sebi) * 0.18).toFixed(2)); }
+    function calcIntradayBreakEven(side, qty, entryPrice) { const q = Number(qty) || 0, p = Number(entryPrice) || 0; if (q <= 0 || p <= 0) return { breakEven: 0, estCharges: 0 }; const entryAmt = p * q; let be = p; if (side === "SELL") { be = Math.max(0.01, p - (calcIntradayCharges(entryAmt, entryAmt) / q)); for (let i = 0; i < 3; i++) be = Math.max(0.01, p - (calcIntradayCharges(entryAmt, be * q) / q)); return { breakEven: be, estCharges: calcIntradayCharges(entryAmt, be * q) }; } be = p + (calcIntradayCharges(entryAmt, entryAmt) / q); for (let i = 0; i < 3; i++) be = p + (calcIntradayCharges(be * q, entryAmt) / q); return { breakEven: be, estCharges: calcIntradayCharges(be * q, entryAmt) }; }
+    function getLots(t) { if (Array.isArray(t.lots) && t.lots.length) return t.lots; return [{ date: t.buyDate || "—", qty: Number(t.qty) || 0, price: Number(t.buyPrice) || 0, charges: Number(t.buyCharges) || 0 }]; }
+    function buildReportLotsBox(t, c) { const closed = t.status === "CLOSED", cmpLabel = (!closed && c.cmp !== null && c.cmp > 0) ? `CMP ₹${c.cmp.toFixed(2)}` : "CMP —"; const rows = c.lots.map((l, i) => { const lotPrice = Number(l.price || 0); let diffHtml = `<span class="badge badge-closed">—</span>`; if (!closed && c.cmp !== null && c.cmp > 0 && lotPrice > 0) { const diffPct = ((c.cmp - lotPrice) / lotPrice) * 100; const diffCls = diffPct > 0 ? "profit" : diffPct < 0 ? "loss" : ""; diffHtml = `<span class="${diffCls}">${fmtPct(diffPct)}</span>`; } return `<div class="lot-line"><span>#${i + 1} • ${l.date || "—"} • <strong>${l.qty} Qty</strong></span><span class="lot-right"><span>@ <strong>₹${lotPrice.toFixed(2)}</strong></span>${diffHtml}</span></div>`; }).join(""); return `<div class="report-lots-box"><div class="report-lots-title">${t.symbol} Buy Lots (${c.lots.length}) • ${cmpLabel}</div>${rows}</div>`; }
+    function getBuybackNet(bb, totalQty) { if (bb.mode === "DIRECT" || (bb.directNetPnl !== undefined && bb.directNetPnl !== null)) return Number(bb.directNetPnl) || 0; return ((Number(bb.sellPrice) || 0) - (Number(bb.rebuyPrice) || 0)) * totalQty - (Number(bb.charges) || 0); }
 
     function computeTrade(t) {
-      const lots = getLots(t);
-      let totalQty = 0, baseBuy = 0, buyCharges = 0;
+      const lots = getLots(t); let totalQty = 0, baseBuy = 0, buyCharges = 0;
       lots.forEach(l => { const q = Number(l.qty) || 0, p = Number(l.price) || 0, c = Number(l.charges) || 0; totalQty += q; baseBuy += q * p; buyCharges += c; });
-      const actualAvgBuy = totalQty > 0 ? baseBuy / totalQty : 0;
-      const buybacks = t.buybacks || [];
-      let bbCharges = 0, bbNetPnl = 0;
-      buybacks.forEach(bb => { bbCharges += Number(bb.charges) || 0; bbNetPnl += getBuybackNet(bb, totalQty); });
-
-      const effectiveHolding = Math.max(0, baseBuy + buyCharges - bbNetPnl);
-      const pricePerShare = totalQty > 0 ? effectiveHolding / totalQty : 0;
-      const approxExitRate = 0.0010362, approxDp = 15.34;
-      const breakEvenPrice = totalQty > 0 ? Math.max(0, (effectiveHolding + approxDp) / (totalQty * (1 - approxExitRate))) : 0;
-
-      const sellCharges = Number(t.sellCharges) || 0, dpCharges = Number(t.dpCharges) || 0;
-      const allCharges = buyCharges + bbCharges + sellCharges + dpCharges;
-      const cmp = t.cmp != null && t.cmp !== "" && !isNaN(Number(t.cmp)) ? Number(t.cmp) : null;
-      const targetPrice = t.targetPrice && Number(t.targetPrice) > 0 ? Number(t.targetPrice) : null;
-      const stopLoss = t.stopLoss && Number(t.stopLoss) > 0 ? Number(t.stopLoss) : null;
-
-      let alertStatus = null;
-      if (t.status === "OPEN" && cmp !== null) {
-        if (targetPrice !== null && cmp >= targetPrice) alertStatus = "TARGET";
-        else if (stopLoss !== null && cmp <= stopLoss) alertStatus = "SL";
-      }
-
-      let unrealizedPnl = null, unrealizedPct = null;
-      if (t.status === "OPEN" && cmp !== null && cmp > 0) {
-        const estGross = cmp * totalQty;
-        unrealizedPnl = (estGross - (calcSellChargesOnly(estGross) + approxDp)) - effectiveHolding;
-        unrealizedPct = effectiveHolding > 0 ? (unrealizedPnl / effectiveHolding) * 100 : 0;
-      }
-
-      let finalSellPnl = null, totalPnl = null, totalPct = null;
-      if (t.status === "CLOSED" && t.sellPrice != null) {
-        finalSellPnl = (totalQty * t.sellPrice) - effectiveHolding - sellCharges - dpCharges;
-        totalPnl = bbNetPnl + finalSellPnl;
-        const initialCost = baseBuy + buyCharges;
-        totalPct = initialCost > 0 ? (totalPnl / initialCost) * 100 : 0;
-      }
-
+      const actualAvgBuy = totalQty > 0 ? baseBuy / totalQty : 0, buybacks = t.buybacks || [];
+      let bbCharges = 0, bbNetPnl = 0; buybacks.forEach(bb => { bbCharges += Number(bb.charges) || 0; bbNetPnl += getBuybackNet(bb, totalQty); });
+      const effectiveHolding = Math.max(0, baseBuy + buyCharges - bbNetPnl), pricePerShare = totalQty > 0 ? effectiveHolding / totalQty : 0;
+      const approxExitRate = 0.0010362, approxDp = 15.34, breakEvenPrice = totalQty > 0 ? Math.max(0, (effectiveHolding + approxDp) / (totalQty * (1 - approxExitRate))) : 0;
+      const sellCharges = Number(t.sellCharges) || 0, dpCharges = Number(t.dpCharges) || 0, allCharges = buyCharges + bbCharges + sellCharges + dpCharges;
+      const cmp = t.cmp != null && t.cmp !== "" && !isNaN(Number(t.cmp)) ? Number(t.cmp) : null, targetPrice = t.targetPrice && Number(t.targetPrice) > 0 ? Number(t.targetPrice) : null, stopLoss = t.stopLoss && Number(t.stopLoss) > 0 ? Number(t.stopLoss) : null;
+      let alertStatus = null; if (t.status === "OPEN" && cmp !== null) { if (targetPrice !== null && cmp >= targetPrice) alertStatus = "TARGET"; else if (stopLoss !== null && cmp <= stopLoss) alertStatus = "SL"; }
+      let unrealizedPnl = null, unrealizedPct = null; if (t.status === "OPEN" && cmp !== null && cmp > 0) { const estGross = cmp * totalQty; unrealizedPnl = (estGross - (calcSellChargesOnly(estGross) + approxDp)) - effectiveHolding; unrealizedPct = effectiveHolding > 0 ? (unrealizedPnl / effectiveHolding) * 100 : 0; }
+      let finalSellPnl = null, totalPnl = null, totalPct = null; if (t.status === "CLOSED" && t.sellPrice != null) { finalSellPnl = (totalQty * t.sellPrice) - effectiveHolding - sellCharges - dpCharges; totalPnl = bbNetPnl + finalSellPnl; const initialCost = baseBuy + buyCharges; totalPct = initialCost > 0 ? (totalPnl / initialCost) * 100 : 0; }
       return { lots, totalQty, actualAvgBuy, baseBuy, buyCharges, bbCharges, bbNetPnl, effectiveHolding, pricePerShare, breakEvenPrice, cmp, targetPrice, stopLoss, alertStatus, unrealizedPnl, unrealizedPct, sellCharges, dpCharges, allCharges, finalSellPnl, totalPnl, totalPct };
     }
 
-    function updateCmp(id, val) {
-      const idx = state.trades.findIndex(x => x.id === id); if (idx === -1) return;
-      const num = parseFloat(val); state.trades[idx].cmp = isNaN(num) || num <= 0 ? null : num;
-      saveState(); renderSummaryAndFunds(); renderSuperReport(); renderHoldingsCards(true);
-    }
-
-    function updateTargetSl(id, field, val) {
-      const idx = state.trades.findIndex(x => x.id === id); if (idx === -1) return;
-      const num = parseFloat(val); state.trades[idx][field] = isNaN(num) || num <= 0 ? null : num;
-      saveState(); renderHoldingsCards(true);
-    }
-
-    function openLiveCmpModal() { document.getElementById("customApiUrl").value = localStorage.getItem(CUSTOM_API_KEY) || ""; document.getElementById("liveFetchStatus").style.display = "none"; document.getElementById("liveCmpModal").classList.add("open"); }
-
-    async function fetchLiveNsePrices() {
-      const statusBox = document.getElementById("liveFetchStatus"); statusBox.style.display = "block";
-      const openTrades = state.trades.filter(t => t.status === "OPEN");
-      if (!openTrades.length) { statusBox.textContent = "Open Holdings ഒന്നുമില്ല."; return; }
-      statusBox.textContent = "NSE ലൈവ് വിലകൾ എടുക്കുന്നു...";
-      let updated = 0, failed = [];
-      for (const t of openTrades) {
-        const sym = t.symbol.trim().toUpperCase();
-        try {
-          const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}.NS?interval=1d&range=1d`);
-          const data = await res.json();
-          const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
-          if (price && !isNaN(Number(price))) { t.cmp = Number(price); updated++; } else failed.push(sym);
-        } catch { failed.push(sym); }
+    function deleteTrade(id) {
+      const idx = state.trades.findIndex(x => x.id === id);
+      if (idx === -1 || !confirm("നീക്കം ചെയ്യണോ?")) return;
+      const t = state.trades[idx];
+      if (t.status === "CLOSED") {
+        const c = computeTrade(t);
+        const arch = state.archivedClosed || defaultArchive();
+        const pnl = Number(c.totalPnl) || 0;
+        arch.realizedPnl = (Number(arch.realizedPnl) || 0) + pnl;
+        arch.charges = (Number(arch.charges) || 0) + (Number(c.allCharges) || 0);
+        arch.closedCount = (Number(arch.closedCount) || 0) + 1;
+        if (pnl > 0) arch.wins = (Number(arch.wins) || 0) + 1;
+        else if (pnl < 0) arch.losses = (Number(arch.losses) || 0) + 1;
+        const wkStart = getStartOfWeekISO(today());
+        if (arch.weekStart !== wkStart) { arch.weeklyPnl = 0; arch.weekStart = wkStart; }
+        if (t.sellDate && t.sellDate >= wkStart) arch.weeklyPnl = (Number(arch.weeklyPnl) || 0) + pnl;
+        state.archivedClosed = arch;
       }
-      saveState(); renderAll();
-      statusBox.innerHTML = updated > 0 ? `<span class="profit">✅ ${updated} അപ്ഡേറ്റ് ചെയ്തു.</span>${failed.length ? ` (${failed.join(", ")} ലഭ്യമായില്ല)` : ""}` : `<span class="loss">⚠️ ബ്രൗസർ ലൈവ് റിക്വസ്റ്റ് ബ്ലോക്ക് ചെയ്തു. കാർഡിൽ CMP നൽകാം.</span>`;
+      state.trades.splice(idx, 1);
+      saveState();
+      renderAll();
     }
 
-    async function fetchFromCustomUrl() {
-      const url = document.getElementById("customApiUrl").value.trim(), statusBox = document.getElementById("liveFetchStatus");
-      statusBox.style.display = "block"; if (!url) { statusBox.textContent = "JSON URL നൽകുക."; return; }
-      localStorage.setItem(CUSTOM_API_KEY, url);
-      try {
-        const data = await (await fetch(url)).json(); let updated = 0;
-        state.trades.forEach(t => { const sym = t.symbol.toUpperCase(); if (data[sym] != null && !isNaN(Number(data[sym]))) { t.cmp = Number(data[sym]); updated++; } });
-        saveState(); renderAll(); statusBox.innerHTML = `<span class="profit">✅ ${updated} അപ്ഡേറ്റ് ചെയ്തു.</span>`;
-      } catch { statusBox.innerHTML = `<span class="loss">⚠️ URL-ൽ നിന്ന് വില എടുക്കാനായില്ല.</span>`; }
-    }
+    function updateCmp(id, val) { const idx = state.trades.findIndex(x => x.id === id); if (idx === -1) return; const num = parseFloat(val); state.trades[idx].cmp = isNaN(num) || num <= 0 ? null : num; saveState(); renderSummaryAndFunds(); renderSuperReport(); renderHoldingsCards(true); }
+    function updateTargetSl(id, field, val) { const idx = state.trades.findIndex(x => x.id === id); if (idx === -1) return; const num = parseFloat(val); state.trades[idx][field] = isNaN(num) || num <= 0 ? null : num; saveState(); renderHoldingsCards(true); }
+    function openLiveCmpModal() { document.getElementById("customApiUrl").value = localStorage.getItem(CUSTOM_API_KEY) || ""; document.getElementById("liveFetchStatus").style.display = "none"; document.getElementById("liveCmpModal").classList.add("open"); }
+    async function fetchLiveNsePrices() { const statusBox = document.getElementById("liveFetchStatus"); statusBox.style.display = "block"; const openTrades = state.trades.filter(t => t.status === "OPEN"); if (!openTrades.length) { statusBox.textContent = "Open Holdings ഒന്നുമില്ല."; return; } statusBox.textContent = "NSE ലൈവ് വിലകൾ എടുക്കുന്നു..."; let updated = 0, failed = []; for (const t of openTrades) { const sym = t.symbol.trim().toUpperCase(); try { const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}.NS?interval=1d&range=1d`); const data = await res.json(); const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice; if (price && !isNaN(Number(price))) { t.cmp = Number(price); updated++; } else failed.push(sym); } catch { failed.push(sym); } } saveState(); renderAll(); statusBox.innerHTML = updated > 0 ? `<span class="profit">✅ ${updated} അപ്ഡേറ്റ് ചെയ്തു.</span>${failed.length ? ` (${failed.join(", ")} ലഭ്യമായില്ല)` : ""}` : `<span class="loss">⚠️ ബ്രൗസർ ലൈവ് റിക്വസ്റ്റ് ബ്ലോക്ക് ചെയ്തു. കാർഡിൽ CMP നൽകാം.</span>`; }
+    async function fetchFromCustomUrl() { const url = document.getElementById("customApiUrl").value.trim(), statusBox = document.getElementById("liveFetchStatus"); statusBox.style.display = "block"; if (!url) { statusBox.textContent = "JSON URL നൽകുക."; return; } localStorage.setItem(CUSTOM_API_KEY, url); try { const data = await (await fetch(url)).json(); let updated = 0; state.trades.forEach(t => { const sym = t.symbol.toUpperCase(); if (data[sym] != null && !isNaN(Number(data[sym]))) { t.cmp = Number(data[sym]); updated++; } }); saveState(); renderAll(); statusBox.innerHTML = `<span class="profit">✅ ${updated} അപ്ഡേറ്റ് ചെയ്തു.</span>`; } catch { statusBox.innerHTML = `<span class="loss">⚠️ URL-ൽ നിന്ന് വില എടുക്കാനായില്ല.</span>`; } }
 
-    function updateBuyStrip() {
-      const qty = parseFloat(document.getElementById("qty").value) || 0, price = parseFloat(document.getElementById("buyPrice").value) || 0, charges = parseFloat(document.getElementById("buyCharges").value) || 0;
-      const base = qty * price, total = base + charges, perShare = qty > 0 ? total / qty : 0, approxBe = qty > 0 ? Math.max(0, (total + 15.34) / (qty * (1 - 0.0010362))) : 0;
-      document.getElementById("buyCalcStrip").innerHTML = `<div class="calc-item"><span>Base Amount</span><strong>${fmt(base)}</strong></div><div class="calc-item"><span>Total Cost</span><strong>${fmt(total)}</strong></div><div class="calc-item"><span>Price / Share</span><strong>${fmt(perShare)}</strong></div><div class="calc-item"><span>Break-Even</span><strong style="color:var(--amber)">${fmt(approxBe)}</strong></div>`;
-    }
+    function updateBuyStrip() { const qty = parseFloat(document.getElementById("qty").value) || 0, price = parseFloat(document.getElementById("buyPrice").value) || 0, charges = parseFloat(document.getElementById("buyCharges").value) || 0; const base = qty * price, total = base + charges, perShare = qty > 0 ? total / qty : 0, approxBe = qty > 0 ? Math.max(0, (total + 15.34) / (qty * (1 - 0.0010362))) : 0; document.getElementById("buyCalcStrip").innerHTML = `<div class="calc-item"><span>Base Amount</span><strong>${fmt(base)}</strong></div><div class="calc-item"><span>Total Cost</span><strong>${fmt(total)}</strong></div><div class="calc-item"><span>Price / Share</span><strong>${fmt(perShare)}</strong></div><div class="calc-item"><span>Break-Even</span><strong style="color:var(--amber)">${fmt(approxBe)}</strong></div>`; }
     function autoFillBuyCharges() { const qty = parseFloat(document.getElementById("qty").value) || 0, price = parseFloat(document.getElementById("buyPrice").value) || 0; document.getElementById("buyCharges").value = calcBuyCharges(qty * price).toFixed(2); updateBuyStrip(); }
     ["qty", "buyPrice"].forEach(id => document.getElementById(id).addEventListener("input", autoFillBuyCharges));
     document.getElementById("buyCharges").addEventListener("input", updateBuyStrip);
-
-    document.getElementById("buyForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const symbol = document.getElementById("symbol").value.trim().toUpperCase(), buyDate = document.getElementById("buyDate").value, qty = parseInt(document.getElementById("qty").value, 10), buyPrice = parseFloat(document.getElementById("buyPrice").value), buyCharges = parseFloat(document.getElementById("buyCharges").value) || 0, notes = document.getElementById("notes").value.trim();
-      if (!symbol || qty <= 0 || buyPrice <= 0) return;
-      state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) - ((qty * buyPrice) + buyCharges);
-      state.trades.unshift({ id: Date.now().toString(), symbol, buyDate, qty, buyPrice, buyCharges, cmp: null, targetPrice: null, stopLoss: null, lots: [{ date: buyDate, qty, price: buyPrice, charges: buyCharges }], notes, status: "OPEN", buybacks: [], sellDate: null, sellPrice: null, sellCharges: 0, dpCharges: 0 });
-      saveState(); renderAll(); this.reset(); document.getElementById("buyDate").value = today(); document.getElementById("buyCharges").value = "0.00"; updateBuyStrip();
-    });
+    document.getElementById("buyForm").addEventListener("submit", function (e) { e.preventDefault(); const symbol = document.getElementById("symbol").value.trim().toUpperCase(), buyDate = document.getElementById("buyDate").value, qty = parseInt(document.getElementById("qty").value, 10), buyPrice = parseFloat(document.getElementById("buyPrice").value), buyCharges = parseFloat(document.getElementById("buyCharges").value) || 0, notes = document.getElementById("notes").value.trim(); if (!symbol || qty <= 0 || buyPrice <= 0) return; state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) - ((qty * buyPrice) + buyCharges); state.trades.unshift({ id: Date.now().toString(), symbol, buyDate, qty, buyPrice, buyCharges, cmp: null, targetPrice: null, stopLoss: null, lots: [{ date: buyDate, qty, price: buyPrice, charges: buyCharges }], notes, status: "OPEN", buybacks: [], sellDate: null, sellPrice: null, sellCharges: 0, dpCharges: 0 }); saveState(); renderAll(); this.reset(); document.getElementById("buyDate").value = today(); document.getElementById("buyCharges").value = "0.00"; updateBuyStrip(); });
 
     function updateSidLabels() { const side = document.getElementById("sidSide").value, hasOpp = document.getElementById("sidExitPrice").value.trim() !== ""; document.getElementById("sidEntryPriceLabel").textContent = side === "SELL" ? "Sell Price (₹ - ആദ്യം വിറ്റ വില)" : "Buy Price (₹ - ആദ്യം വാങ്ങിയ വില)"; document.getElementById("sidExitPriceLabel").textContent = side === "SELL" ? "Re-buy Price (₹ - Optional)" : "Sell Price (₹ - Optional)"; document.getElementById("sidSubmitBtn").textContent = hasOpp ? `+ Save & Close ${side}` : `+ Add Open ${side} Position`; }
-    function updateSidStrip() {
-      updateSidLabels();
-      const side = document.getElementById("sidSide").value, qty = parseFloat(document.getElementById("sidQty").value) || 0, entryP = parseFloat(document.getElementById("sidEntryPrice").value) || 0, exitRaw = document.getElementById("sidExitPrice").value.trim(), exitP = exitRaw !== "" ? (parseFloat(exitRaw) || 0) : null;
-      const beInfo = calcIntradayBreakEven(side, qty, entryP), slHint = side === "SELL" ? `SL ≤ ₹${beInfo.breakEven.toFixed(2)}` : `SL ≥ ₹${beInfo.breakEven.toFixed(2)}`;
-      if (exitP !== null && exitP > 0 && qty > 0 && entryP > 0) { const buyAmt = side === "BUY" ? entryP * qty : exitP * qty, sellAmt = side === "BUY" ? exitP * qty : entryP * qty, chg = calcIntradayCharges(sellAmt, buyAmt), net = (side === "BUY" ? (exitP - entryP) * qty : (entryP - exitP) * qty) - chg, cls = net > 0 ? "profit" : net < 0 ? "loss" : ""; document.getElementById("sidCalcStrip").innerHTML = `<div class="calc-item"><span>Break-Even</span><strong style="color:var(--amber)">₹${beInfo.breakEven.toFixed(2)}</strong></div><div class="calc-item"><span>Charges</span><strong>${fmt(chg)}</strong></div><div class="calc-item"><span>Net P&amp;L</span><strong class="${cls}">${fmt(net)}</strong></div><div class="calc-item"><span>New Cash</span><strong>${fmt((Number(state.funds.unusedCash) || 0) + net)}</strong></div>`; }
-      else document.getElementById("sidCalcStrip").innerHTML = `<div class="calc-item"><span>Break-Even (SL)</span><strong style="color:var(--amber)">₹${beInfo.breakEven.toFixed(2)}</strong></div><div class="calc-item"><span>No-Loss Rule</span><strong>${qty > 0 && entryP > 0 ? slHint : "—"}</strong></div><div class="calc-item"><span>Est. Charges</span><strong>${fmt(beInfo.estCharges)}</strong></div><div class="calc-item"><span>Mode</span><strong>Multi Open Ready</strong></div>`;
-    }
+    function updateSidStrip() { updateSidLabels(); const side = document.getElementById("sidSide").value, qty = parseFloat(document.getElementById("sidQty").value) || 0, entryP = parseFloat(document.getElementById("sidEntryPrice").value) || 0, exitRaw = document.getElementById("sidExitPrice").value.trim(), exitP = exitRaw !== "" ? (parseFloat(exitRaw) || 0) : null; const beInfo = calcIntradayBreakEven(side, qty, entryP), slHint = side === "SELL" ? `SL ≤ ₹${beInfo.breakEven.toFixed(2)}` : `SL ≥ ₹${beInfo.breakEven.toFixed(2)}`; if (exitP !== null && exitP > 0 && qty > 0 && entryP > 0) { const buyAmt = side === "BUY" ? entryP * qty : exitP * qty, sellAmt = side === "BUY" ? exitP * qty : entryP * qty, chg = calcIntradayCharges(sellAmt, buyAmt), net = (side === "BUY" ? (exitP - entryP) * qty : (entryP - exitP) * qty) - chg, cls = net > 0 ? "profit" : net < 0 ? "loss" : ""; document.getElementById("sidCalcStrip").innerHTML = `<div class="calc-item"><span>Break-Even</span><strong style="color:var(--amber)">₹${beInfo.breakEven.toFixed(2)}</strong></div><div class="calc-item"><span>Charges</span><strong>${fmt(chg)}</strong></div><div class="calc-item"><span>Net P&amp;L</span><strong class="${cls}">${fmt(net)}</strong></div><div class="calc-item"><span>New Cash</span><strong>${fmt((Number(state.funds.unusedCash) || 0) + net)}</strong></div>`; } else document.getElementById("sidCalcStrip").innerHTML = `<div class="calc-item"><span>Break-Even (SL)</span><strong style="color:var(--amber)">₹${beInfo.breakEven.toFixed(2)}</strong></div><div class="calc-item"><span>No-Loss Rule</span><strong>${qty > 0 && entryP > 0 ? slHint : "—"}</strong></div><div class="calc-item"><span>Est. Charges</span><strong>${fmt(beInfo.estCharges)}</strong></div><div class="calc-item"><span>Mode</span><strong>Multi Open Ready</strong></div>`; }
     ["sidSide", "sidQty", "sidEntryPrice", "sidExitPrice"].forEach(id => { document.getElementById(id).addEventListener("input", updateSidStrip); document.getElementById(id).addEventListener("change", updateSidStrip); });
-
-    document.getElementById("standaloneIdForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const symbol = document.getElementById("sidSymbol").value.trim().toUpperCase(), date = document.getElementById("sidDate").value, side = document.getElementById("sidSide").value, qty = parseInt(document.getElementById("sidQty").value, 10), entryPrice = parseFloat(document.getElementById("sidEntryPrice").value), exitRaw = document.getElementById("sidExitPrice").value.trim(), exitPrice = exitRaw !== "" ? parseFloat(exitRaw) : null;
-      if (!symbol || qty <= 0 || entryPrice <= 0) return;
-      const beInfo = calcIntradayBreakEven(side, qty, entryPrice);
-      if (exitPrice !== null && exitPrice > 0) { const buyAmt = side === "BUY" ? entryPrice * qty : exitPrice * qty, sellAmt = side === "BUY" ? exitPrice * qty : entryPrice * qty, charges = calcIntradayCharges(sellAmt, buyAmt), netPnl = (side === "BUY" ? (exitPrice - entryPrice) * qty : (entryPrice - exitPrice) * qty) - charges; state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) + netPnl; state.standaloneIntraday.unshift({ id: Date.now().toString(), symbol, date, side, qty, entryPrice, exitPrice, breakEven: beInfo.breakEven, charges, netPnl, status: "CLOSED" }); }
-      else state.standaloneIntraday.unshift({ id: Date.now().toString(), symbol, date, side, qty, entryPrice, exitPrice: null, breakEven: beInfo.breakEven, charges: 0, netPnl: 0, status: "OPEN" });
-      saveState(); renderAll(); this.reset(); document.getElementById("sidDate").value = today(); document.getElementById("sidSide").value = side; updateSidStrip();
-    });
-
+    document.getElementById("standaloneIdForm").addEventListener("submit", function (e) { e.preventDefault(); const symbol = document.getElementById("sidSymbol").value.trim().toUpperCase(), date = document.getElementById("sidDate").value, side = document.getElementById("sidSide").value, qty = parseInt(document.getElementById("sidQty").value, 10), entryPrice = parseFloat(document.getElementById("sidEntryPrice").value), exitRaw = document.getElementById("sidExitPrice").value.trim(), exitPrice = exitRaw !== "" ? parseFloat(exitRaw) : null; if (!symbol || qty <= 0 || entryPrice <= 0) return; const beInfo = calcIntradayBreakEven(side, qty, entryPrice); if (exitPrice !== null && exitPrice > 0) { const buyAmt = side === "BUY" ? entryPrice * qty : exitPrice * qty, sellAmt = side === "BUY" ? exitPrice * qty : entryPrice * qty, charges = calcIntradayCharges(sellAmt, buyAmt), netPnl = (side === "BUY" ? (exitPrice - entryPrice) * qty : (entryPrice - exitPrice) * qty) - charges; state.funds.unusedCash = (Number(state.funds.unusedCash) || 0) + netPnl; state.standaloneIntraday.unshift({ id: Date.now().toString(), symbol, date, side, qty, entryPrice, exitPrice, breakEven: beInfo.breakEven, charges, netPnl, status: "CLOSED" }); } else state.standaloneIntraday.unshift({ id: Date.now().toString(), symbol, date, side, qty, entryPrice, exitPrice: null, breakEven: beInfo.breakEven, charges: 0, netPnl: 0, status: "OPEN" }); saveState(); renderAll(); this.reset(); document.getElementById("sidDate").value = today(); document.getElementById("sidSide").value = side; updateSidStrip(); });
     function openCloseIdModal(id) { const item = state.standaloneIntraday.find(x => x.id === id); if (!item) return; const side = item.side || "BUY", beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven; document.getElementById("closeIdTarget").value = item.id; document.getElementById("closeIdTitle").textContent = `🔄 Close ${item.symbol} (${side})`; document.getElementById("closeIdOppLabel").textContent = side === "SELL" ? "Re-buy Price (₹)" : "Sell Price (₹)"; document.getElementById("closeIdOppPrice").value = ""; document.getElementById("closeIdInfo").innerHTML = `<strong>${item.symbol}</strong> • ${side} • Qty: <strong>${item.qty}</strong> • Entry: <strong>₹${Number(item.entryPrice).toFixed(2)}</strong> • BE: <strong>₹${beVal.toFixed(2)}</strong>`; updateCloseIdPreview(); document.getElementById("closeIdModal").classList.add("open"); }
     function updateCloseIdPreview() { const item = state.standaloneIntraday.find(x => x.id === document.getElementById("closeIdTarget").value); if (!item) return; const side = item.side || "BUY", oppP = parseFloat(document.getElementById("closeIdOppPrice").value) || 0; if (oppP <= 0) { document.getElementById("closeIdPreview").innerHTML = "Opposite വില നൽകുമ്പോൾ Net P&amp;L കാണാം."; return; } const buyAmt = side === "BUY" ? item.entryPrice * item.qty : oppP * item.qty, sellAmt = side === "BUY" ? oppP * item.qty : item.entryPrice * item.qty, chg = calcIntradayCharges(sellAmt, buyAmt), net = (side === "BUY" ? (oppP - item.entryPrice) * item.qty : (item.entryPrice - oppP) * item.qty) - chg, cls = net > 0 ? "profit" : net < 0 ? "loss" : ""; document.getElementById("closeIdPreview").innerHTML = `Charges: <strong>${fmt(chg)}</strong> • Net P&amp;L: <span class="${cls}">${fmt(net)}</span>`; }
     document.getElementById("closeIdOppPrice").addEventListener("input", updateCloseIdPreview);
@@ -1059,26 +661,77 @@
     function deleteFundLog(logId) { const idx = state.fundLogs.findIndex(x => x.id === logId); if (idx === -1 || !confirm("ഈ ഫണ്ട് എൻട്രി നീക്കം ചെയ്യണോ?")) return; const item = state.fundLogs[idx], amt = Number(item.amount) || 0; if (item.type === "DEPOSIT") { state.funds.deposited = Math.max(0, state.funds.deposited - amt); state.funds.unusedCash -= amt; } else { state.funds.withdraw = Math.max(0, state.funds.withdraw - amt); state.funds.unusedCash += amt; } state.fundLogs.splice(idx, 1); saveState(); renderSummaryAndFunds(); }
     function deleteAmcLog(logId) { const idx = state.amcLogs.findIndex(x => x.id === logId); if (idx === -1 || !confirm("ഈ AMC എൻട്രി നീക്കം ചെയ്യണോ?")) return; const item = state.amcLogs[idx], amt = Number(item.amount) || 0; state.funds.otherCharges = Math.max(0, state.funds.otherCharges - amt); state.funds.unusedCash += amt; state.amcLogs.splice(idx, 1); saveState(); renderSummaryAndFunds(); }
 
-    function getBrokerageBreakdown() { const items = []; let total = 0; state.trades.forEach(t => { const c = computeTrade(t); if (c.buyCharges > 0) { total += c.buyCharges; items.push({ title: `${t.symbol} • Buy Charges`, sub: `${t.buyDate} • ${c.totalQty} Qty`, amount: c.buyCharges }); } if (c.bbCharges > 0) { total += c.bbCharges; items.push({ title: `${t.symbol} • Holding Intraday Charges`, sub: "Buyback / Intraday", amount: c.bbCharges }); } if (c.sellCharges > 0) { total += c.sellCharges; items.push({ title: `${t.symbol} • Sell Charges`, sub: t.sellDate || "Final Sell", amount: c.sellCharges }); } if (c.dpCharges > 0) { total += c.dpCharges; items.push({ title: `${t.symbol} • DP Charges`, sub: t.sellDate || "Final Sell", amount: c.dpCharges }); } }); state.standaloneIntraday.forEach(sid => { const chg = Number(sid.charges) || 0; if (chg > 0) { total += chg; items.push({ title: `${sid.symbol} • Intraday Charges`, sub: `${sid.date} • ${sid.qty} Qty`, amount: chg }); } }); return { total, items }; }
+    function getBrokerageBreakdown() { const items = []; let total = Number(state.archivedClosed?.charges) || 0; if (total > 0) items.push({ title: "Archived Closed Trades Charges", sub: `${state.archivedClosed.closedCount || 0} deleted closed trades`, amount: total }); state.trades.forEach(t => { const c = computeTrade(t); if (c.buyCharges > 0) { total += c.buyCharges; items.push({ title: `${t.symbol} • Buy Charges`, sub: `${t.buyDate} • ${c.totalQty} Qty`, amount: c.buyCharges }); } if (c.bbCharges > 0) { total += c.bbCharges; items.push({ title: `${t.symbol} • Holding Intraday Charges`, sub: "Buyback / Intraday", amount: c.bbCharges }); } if (c.sellCharges > 0) { total += c.sellCharges; items.push({ title: `${t.symbol} • Sell Charges`, sub: t.sellDate || "Final Sell", amount: c.sellCharges }); } if (c.dpCharges > 0) { total += c.dpCharges; items.push({ title: `${t.symbol} • DP Charges`, sub: t.sellDate || "Final Sell", amount: c.dpCharges }); } }); state.standaloneIntraday.forEach(sid => { const chg = Number(sid.charges) || 0; if (chg > 0) { total += chg; items.push({ title: `${sid.symbol} • Intraday Charges`, sub: `${sid.date} • ${sid.qty} Qty`, amount: chg }); } }); return { total, items }; }
     function renderCategoryBreakdown() { const wrap = document.getElementById("categoryBreakdownList"); const deposits = state.fundLogs.filter(x => x.type === "DEPOSIT"), withdraws = state.fundLogs.filter(x => x.type === "WITHDRAW"); const depTotal = deposits.reduce((s, x) => s + (Number(x.amount) || 0), 0), wdrTotal = withdraws.reduce((s, x) => s + (Number(x.amount) || 0), 0); const amcLoggedTotal = state.amcLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0), otherChg = Number(state.funds.otherCharges) || 0; const legacyAmcGap = Math.max(0, otherChg - amcLoggedTotal), amcTotal = Math.max(otherChg, amcLoggedTotal), brok = getBrokerageBreakdown(); const depRows = deposits.length ? deposits.map(item => `<div class="fund-log-item"><div><strong>${item.date}</strong>${item.note && item.note !== "Deposit" ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}</div><div style="display:flex; align-items:center; gap:8px;"><span class="profit">+${fmt(item.amount)}</span><button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteFundLog('${item.id}')">×</button></div></div>`).join("") : `<div style="font-size:0.76rem; color:#64748b;">No deposit logs.</div>`; const wdrRows = withdraws.length ? withdraws.map(item => `<div class="fund-log-item"><div><strong>${item.date}</strong>${item.note && item.note !== "Withdraw" ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}</div><div style="display:flex; align-items:center; gap:8px;"><span class="loss">-${fmt(item.amount)}</span><button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteFundLog('${item.id}')">×</button></div></div>`).join("") : `<div style="font-size:0.76rem; color:#64748b;">No withdraw logs.</div>`; let amcRowsHtml = legacyAmcGap > 0 ? `<div class="fund-log-item"><div><strong>Previous AMC / Charges</strong></div><span class="loss">${fmt(legacyAmcGap)}</span></div>` : ""; if (state.amcLogs.length) amcRowsHtml += state.amcLogs.map(item => `<div class="fund-log-item"><div><strong>${item.date}</strong>${item.note ? `<div style="font-size:0.72rem; color:#64748b;">${item.note}</div>` : ""}</div><div style="display:flex; align-items:center; gap:8px;"><span class="loss">${fmt(item.amount)}</span><button type="button" class="btn-del" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteAmcLog('${item.id}')">×</button></div></div>`).join(""); if (!amcRowsHtml) amcRowsHtml = `<div style="font-size:0.76rem; color:#64748b;">No AMC logs.</div>`; const brokRows = brok.items.length ? brok.items.map(item => `<div class="fund-log-item"><div><strong>${item.title}</strong><div style="font-size:0.72rem; color:#64748b;">${item.sub}</div></div><span class="loss">${fmt(item.amount)}</span></div>`).join("") : `<div style="font-size:0.76rem; color:#64748b;">No charges.</div>`; wrap.innerHTML = `<div class="cat-card"><div class="cat-head"><div class="cat-head-left"><strong>1. Deposit</strong><span class="badge badge-open">${deposits.length}</span></div><div class="cat-head-right"><span class="profit">${fmt(depTotal)}</span><button type="button" class="toggle-btn" onclick="toggleCategory('deposit')">${openCategories.deposit ? "Hide" : "Show"}</button></div></div><div class="cat-body ${openCategories.deposit ? "" : "hidden"}">${depRows}</div></div><div class="cat-card"><div class="cat-head"><div class="cat-head-left"><strong>2. Withdraw</strong><span class="badge badge-closed">${withdraws.length}</span></div><div class="cat-head-right"><span class="loss">${fmt(wdrTotal)}</span><button type="button" class="toggle-btn" onclick="toggleCategory('withdraw')">${openCategories.withdraw ? "Hide" : "Show"}</button></div></div><div class="cat-body ${openCategories.withdraw ? "" : "hidden"}">${wdrRows}</div></div><div class="cat-card"><div class="cat-head"><div class="cat-head-left"><strong>3. AMC Charges</strong><span class="badge badge-closed">${state.amcLogs.length + (legacyAmcGap > 0 ? 1 : 0)}</span></div><div class="cat-head-right"><span class="loss">${fmt(amcTotal)}</span><button type="button" class="toggle-btn" onclick="toggleCategory('amc')">${openCategories.amc ? "Hide" : "Show"}</button></div></div><div class="cat-body ${openCategories.amc ? "" : "hidden"}">${amcRowsHtml}</div></div><div class="cat-card"><div class="cat-head"><div class="cat-head-left"><strong>4. Brokerage &amp; Charges</strong><span class="badge badge-open">${brok.items.length}</span></div><div class="cat-head-right"><span class="loss">${fmt(brok.total)}</span><button type="button" class="toggle-btn" onclick="toggleCategory('brokerage')">${openCategories.brokerage ? "Hide" : "Show"}</button></div></div><div class="cat-body ${openCategories.brokerage ? "" : "hidden"}">${brokRows}</div></div>`; }
 
     function openBackupModal() { document.getElementById("backupText").value = JSON.stringify(state); document.getElementById("backupModal").classList.add("open"); }
     function copyBackup() { const ta = document.getElementById("backupText"); ta.select(); navigator.clipboard?.writeText(ta.value); alert("Backup JSON കോപ്പി ചെയ്തു!"); }
-    function restoreBackup() { try { const parsed = JSON.parse(document.getElementById("backupText").value.trim()); state = { trades: Array.isArray(parsed.trades) ? parsed.trades : [], standaloneIntraday: Array.isArray(parsed.standaloneIntraday) ? parsed.standaloneIntraday : [], watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist.slice(0, MAX_WATCHLIST).map(normalizeWatchlistItem) : [], fundLogs: Array.isArray(parsed.fundLogs) ? parsed.fundLogs : [], amcLogs: Array.isArray(parsed.amcLogs) ? parsed.amcLogs : [], funds: { deposited: Number(parsed.funds?.deposited) || 0, withdraw: Number(parsed.funds?.withdraw) || 0, unusedCash: Number(parsed.funds?.unusedCash) || 0, otherCharges: Number(parsed.funds?.otherCharges) || 0 } }; saveState(); closeModal("backupModal"); renderAll(); alert("Restore പൂർത്തിയായി!"); } catch { alert("JSON ശരിയല്ല."); } }
+    function restoreBackup() { try { const parsed = JSON.parse(document.getElementById("backupText").value.trim()); const arch = parsed.archivedClosed || {}; state = { trades: Array.isArray(parsed.trades) ? parsed.trades : [], standaloneIntraday: Array.isArray(parsed.standaloneIntraday) ? parsed.standaloneIntraday : [], watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist.slice(0, MAX_WATCHLIST).map(normalizeWatchlistItem) : [], fundLogs: Array.isArray(parsed.fundLogs) ? parsed.fundLogs : [], amcLogs: Array.isArray(parsed.amcLogs) ? parsed.amcLogs : [], archivedClosed: { realizedPnl: Number(arch.realizedPnl) || 0, charges: Number(arch.charges) || 0, closedCount: Number(arch.closedCount) || 0, wins: Number(arch.wins) || 0, losses: Number(arch.losses) || 0, weeklyPnl: Number(arch.weeklyPnl) || 0, weekStart: arch.weekStart || getStartOfWeekISO(today()) }, funds: { deposited: Number(parsed.funds?.deposited) || 0, withdraw: Number(parsed.funds?.withdraw) || 0, unusedCash: Number(parsed.funds?.unusedCash) || 0, otherCharges: Number(parsed.funds?.otherCharges) || 0 } }; saveState(); closeModal("backupModal"); renderAll(); alert("Restore പൂർത്തിയായി!"); } catch { alert("JSON ശരിയല്ല."); } }
 
     function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function deleteTrade(id) { if (!confirm("നീക്കം ചെയ്യണോ?")) return; state.trades = state.trades.filter(x => x.id !== id); saveState(); renderAll(); }
-    function clearAllData() { if (!confirm("എല്ലാം മായ്ക്കണോ?")) return; state = { trades: [], standaloneIntraday: [], watchlist: [], fundLogs: [], amcLogs: [], funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 } }; collapsedCards = {}; expandedReportLots = {}; saveState(); renderAll(); }
+    function clearAllData() { if (!confirm("എല്ലാം മായ്ക്കണോ?")) return; state = { trades: [], standaloneIntraday: [], watchlist: [], fundLogs: [], amcLogs: [], archivedClosed: defaultArchive(), funds: { deposited: 0, withdraw: 0, unusedCash: 0, otherCharges: 0 } }; collapsedCards = {}; expandedReportLots = {}; saveState(); renderAll(); }
 
-    function computeWeeklyRealizedPnl() { const weekStart = getStartOfWeekISO(today()); let weeklySum = 0; state.trades.forEach(t => { const c = computeTrade(t); if (t.status === "CLOSED" && t.sellDate && t.sellDate >= weekStart && c.totalPnl !== null) weeklySum += c.totalPnl; (t.buybacks || []).forEach(bb => { if (bb.date && bb.date >= weekStart) weeklySum += getBuybackNet(bb, c.totalQty); }); }); state.standaloneIntraday.forEach(sid => { if (sid.status !== "OPEN" && sid.date && sid.date >= weekStart) weeklySum += Number(sid.netPnl) || 0; }); return { weeklySum, weekStart }; }
+    function computeWeeklyRealizedPnl() {
+      const weekStart = getStartOfWeekISO(today());
+      let weeklySum = (state.archivedClosed?.weekStart === weekStart) ? (Number(state.archivedClosed.weeklyPnl) || 0) : 0;
+      state.trades.forEach(t => { const c = computeTrade(t); if (t.status === "CLOSED" && t.sellDate && t.sellDate >= weekStart && c.totalPnl !== null) weeklySum += c.totalPnl; (t.buybacks || []).forEach(bb => { if (bb.date && bb.date >= weekStart) weeklySum += getBuybackNet(bb, c.totalQty); }); });
+      state.standaloneIntraday.forEach(sid => { if (sid.status !== "OPEN" && sid.date && sid.date >= weekStart) weeklySum += Number(sid.netPnl) || 0; });
+      return { weeklySum, weekStart };
+    }
+
+    function renderCashBreakEven(dep, wdr, openHold, unused) {
+      const netCapital = dep - wdr;
+      const cashPlusHold = openHold + unused;
+      const gap = cashPlusHold - netCapital;
+      let statusBadge = `<span class="badge badge-closed">NO DEPOSIT</span>`, statusCls = "", pct = 0;
+
+      if (netCapital > 0) {
+        pct = Math.max(0, Math.min(100, (cashPlusHold / netCapital) * 100));
+        if (gap >= 0) {
+          statusBadge = `<span class="badge badge-target">✅ BREAK-EVEN ACHIEVED</span>`;
+          statusCls = "profit";
+        } else {
+          statusBadge = `<span class="badge badge-sl">⏳ SHORTFALL</span>`;
+          statusCls = "loss";
+        }
+      } else if (dep > 0 && netCapital <= 0) {
+        pct = 100;
+        statusBadge = `<span class="badge badge-target">✅ CAPITAL RECOVERED</span>`;
+        statusCls = "profit";
+      }
+
+      document.getElementById("cashBreakEvenReport").innerHTML = `
+        <div class="be-head">
+          <strong>Cash Break-Even Report</strong>
+          ${statusBadge}
+        </div>
+        <div class="be-metrics">
+          <div><span>Net Capital (Dep - Wdr)</span><strong>${fmt(netCapital)}</strong></div>
+          <div><span>Holding + Unused Cash</span><strong>${fmt(cashPlusHold)}</strong></div>
+          <div><span>Break-Even Gap</span><strong class="${statusCls}">${fmt(gap)}</strong></div>
+          <div><span>Recovery Progress</span><strong>${netCapital > 0 ? ((cashPlusHold / netCapital) * 100).toFixed(1) + "%" : "—"}</strong></div>
+        </div>
+        <div class="be-bar-wrap"><div class="be-bar-fill ${gap >= 0 && netCapital > 0 ? "done" : ""}" style="width:${pct.toFixed(1)}%;"></div></div>
+      `;
+    }
 
     function renderSummaryAndFunds() {
-      let openHold = 0, unrealizedSum = 0, realizedSum = 0, closedRealizedSum = 0, tradeChargesSum = 0, closedCount = 0, winCount = 0, lossCount = 0;
+      const arch = state.archivedClosed || defaultArchive();
+      let openHold = 0, unrealizedSum = 0;
+      let realizedSum = Number(arch.realizedPnl) || 0;
+      let closedRealizedSum = Number(arch.realizedPnl) || 0;
+      let tradeChargesSum = Number(arch.charges) || 0;
+      let closedCount = Number(arch.closedCount) || 0;
+      let winCount = Number(arch.wins) || 0;
+      let lossCount = Number(arch.losses) || 0;
+
       state.trades.forEach(t => { const c = computeTrade(t); tradeChargesSum += c.allCharges; if (t.status === "OPEN") { openHold += c.effectiveHolding; realizedSum += c.bbNetPnl; if (c.unrealizedPnl !== null) unrealizedSum += c.unrealizedPnl; } else if (c.totalPnl !== null) { realizedSum += c.totalPnl; closedRealizedSum += c.totalPnl; closedCount++; if (c.totalPnl > 0) winCount++; else if (c.totalPnl < 0) lossCount++; } });
       state.standaloneIntraday.forEach(sid => { if (sid.status !== "OPEN") { realizedSum += Number(sid.netPnl) || 0; tradeChargesSum += Number(sid.charges) || 0; } });
+
       const otherChg = Number(state.funds.otherCharges) || 0, totalChargesAll = tradeChargesSum + otherChg, dep = Number(state.funds.deposited) || 0, wdr = Number(state.funds.withdraw) || 0, unused = Number(state.funds.unusedCash) || 0;
       const netInvested = dep - wdr, currentAccountValue = openHold + unrealizedSum + unused, realNetPnl = netInvested > 0 ? (currentAccountValue - netInvested) : (realizedSum + unrealizedSum - otherChg), baseForPct = netInvested > 0 ? netInvested : (openHold > 0 ? openHold : 0), realNetPct = baseForPct > 0 ? (realNetPnl / baseForPct) * 100 : 0, wk = computeWeeklyRealizedPnl();
+
       document.getElementById("sumHolding").textContent = fmt(openHold); document.getElementById("sumHoldingPct").textContent = netInvested > 0 ? `${((openHold / netInvested) * 100).toFixed(1)}% Deployed` : "Active Holding";
       const unEl = document.getElementById("sumUnrealized"), unPctEl = document.getElementById("sumUnrealizedPct"); unEl.textContent = fmt(unrealizedSum); unEl.className = "h-stat-val " + (unrealizedSum > 0 ? "h-pos" : unrealizedSum < 0 ? "h-neg" : ""); unPctEl.textContent = fmtPct(openHold > 0 ? (unrealizedSum / openHold) * 100 : 0); unPctEl.className = "h-stat-pct " + (unrealizedSum > 0 ? "h-pos" : unrealizedSum < 0 ? "h-neg" : "");
       const reEl = document.getElementById("sumRealized"), rePctEl = document.getElementById("sumRealizedPct"); reEl.textContent = fmt(realizedSum); reEl.className = "h-stat-val " + (realizedSum > 0 ? "h-pos" : realizedSum < 0 ? "h-neg" : ""); rePctEl.textContent = fmtPct(baseForPct > 0 ? (realizedSum / baseForPct) * 100 : 0); rePctEl.className = "h-stat-pct " + (realizedSum > 0 ? "h-pos" : realizedSum < 0 ? "h-neg" : "");
@@ -1086,6 +739,9 @@
       document.getElementById("sumCharges").textContent = fmt(totalChargesAll); document.getElementById("sumChargesPct").textContent = `${(baseForPct > 0 ? (totalChargesAll / baseForPct) * 100 : 0).toFixed(2)}%`;
       document.getElementById("fundDeposited").textContent = fmt(dep); document.getElementById("fundWithdraw").textContent = fmt(wdr); document.getElementById("fundHolding").textContent = fmt(openHold);
       const unusedEl = document.getElementById("fundUnused"); unusedEl.textContent = fmt(unused); unusedEl.className = unused < 0 ? "loss" : "";
+
+      renderCashBreakEven(dep, wdr, openHold, unused);
+
       const closedCls = closedRealizedSum > 0 ? "profit" : closedRealizedSum < 0 ? "loss" : "";
       document.getElementById("closedSummaryBar").innerHTML = `<span>Closed Trades: <strong>${closedCount}</strong></span><span>Wins / Losses: <strong class="profit">${winCount}W</strong> / <strong class="loss">${lossCount}L</strong></span><span>Closed P&amp;L: <strong class="${closedCls}">${fmt(closedRealizedSum)}</strong></span>`;
       const ovEl = document.getElementById("fundOverallPnl"); ovEl.textContent = `${fmt(realNetPnl)} (${fmtPct(realNetPct)})`; ovEl.className = realNetPnl > 0 ? "profit" : realNetPnl < 0 ? "loss" : "";
@@ -1093,68 +749,10 @@
       renderCategoryBreakdown();
     }
 
-    function renderSuperReport() {
-      const tbody = document.getElementById("superReportBody");
-      if (!state.trades.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:14px; color:#64748b;">No stocks added yet.</td></tr>`; return; }
-      tbody.innerHTML = state.trades.map(t => {
-        const c = computeTrade(t), closed = t.status === "CLOSED", isOpen = !!expandedReportLots[t.id];
-        let pnlHtml = "—", cls = "";
-        if (closed && c.totalPnl !== null) { cls = c.totalPnl > 0 ? "profit" : c.totalPnl < 0 ? "loss" : ""; pnlHtml = `${fmt(c.totalPnl)}<br><small>(${fmtPct(c.totalPct)})</small>`; }
-        else if (!closed && c.unrealizedPnl !== null) { cls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; pnlHtml = `${fmt(c.unrealizedPnl)}<br><small>(${fmtPct(c.unrealizedPct)})</small>`; }
-        else if (!closed) { cls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : ""; pnlHtml = `ID: ${fmt(c.bbNetPnl)}`; }
-        const mainRow = `<tr><td><strong>${t.symbol}</strong><br><button type="button" class="btn-lots" onclick="toggleReportLots('${t.id}')">${isOpen ? "Hide Lots" : `Lots (${c.lots.length})`}</button></td><td>${c.totalQty}</td><td>Avg ₹${c.actualAvgBuy.toFixed(2)}<br><small>Eff ₹${c.pricePerShare.toFixed(2)}</small></td><td>${closed ? "—" : `₹${c.breakEvenPrice.toFixed(2)}`}</td><td><span class="${cls}">${pnlHtml}</span></td></tr>`;
-        const lotsRow = isOpen ? `<tr class="report-lots-row"><td colspan="5">${buildReportLotsBox(t, c)}</td></tr>` : "";
-        return mainRow + lotsRow;
-      }).join("");
-    }
-
-    function renderStandaloneIdList() {
-      const wrap = document.getElementById("standaloneIdList");
-      if (!state.standaloneIntraday.length) { wrap.innerHTML = `<div style="text-align:center; padding:10px; font-size:0.78rem; color:#64748b;">No intraday trades logged yet.</div>`; return; }
-      const openItems = state.standaloneIntraday.filter(x => x.status === "OPEN"), closedItems = state.standaloneIntraday.filter(x => x.status !== "OPEN");
-      let html = "";
-      if (openItems.length) html += `<div class="id-group-title">Open Intraday Positions (${openItems.length})</div>` + openItems.map(item => { const side = item.side || "BUY", beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven, slText = side === "SELL" ? `SL ≤ ₹${beVal.toFixed(2)}` : `SL ≥ ₹${beVal.toFixed(2)}`; return `<div class="id-log-item open-pos"><div><strong>${item.symbol}</strong> <span class="badge badge-open">${side} OPEN</span> (${item.qty} Qty)<div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} • <strong style="color:var(--amber)">BE: ₹${beVal.toFixed(2)} (${slText})</strong></div></div><div class="id-close-box"><input id="sid-exit-${item.id}" type="number" step="0.01" min="0.01" placeholder="${side === "SELL" ? "Re-buy ₹" : "Sell ₹"}" /><button type="button" class="btn-green" style="padding:5px 9px; font-size:0.74rem;" onclick="closeStandaloneId('${item.id}')">Close</button><button type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.74rem;" onclick="openCloseIdModal('${item.id}')">Modal</button><button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button></div></div>`; }).join("");
-      if (closedItems.length) html += `<div class="id-group-title">Closed Intraday Trades (${closedItems.length})</div>` + closedItems.map(item => { const side = item.side || "BUY", cls = item.netPnl > 0 ? "profit" : item.netPnl < 0 ? "loss" : ""; return `<div class="id-log-item"><div><strong>${item.symbol}</strong> <span class="badge badge-closed">${side} CLOSED</span> (${item.qty} Qty)<div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} → Exit ₹${Number(item.exitPrice).toFixed(2)} • Chg ₹${Number(item.charges || 0).toFixed(2)}</div></div><div style="display:flex; align-items:center; gap:8px;"><span class="${cls}">${fmt(item.netPnl)}</span><button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button></div></div>`; }).join("");
-      wrap.innerHTML = html;
-    }
-
-    function renderHoldingsCards(skipIfFocused = false) {
-      const status = document.getElementById("statusFilter").value, q = document.getElementById("symbolSearch").value.trim().toUpperCase(), wrap = document.getElementById("holdingsList");
-      if (skipIfFocused && document.activeElement && (document.activeElement.dataset.cmpInput || document.activeElement.dataset.tslInput)) {
-        const activeId = document.activeElement.dataset.cmpInput || document.activeElement.dataset.tslInput, t = state.trades.find(x => x.id === activeId);
-        if (t) {
-          const c = computeTrade(t), target = document.getElementById(`live-pnl-${activeId}`), mini = document.getElementById(`mini-pnl-${activeId}`), alertBox = document.getElementById(`alert-${activeId}`), cardEl = document.getElementById(`card-${activeId}`);
-          let txt = `ID: ${fmt(c.bbNetPnl)}`, cls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : "";
-          if (c.unrealizedPnl !== null) { cls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; txt = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; }
-          if (target) { target.className = cls; target.textContent = txt; } if (mini) { mini.className = "hc-mini-pnl " + cls; mini.textContent = txt; }
-          if (cardEl) { cardEl.classList.remove("target-hit", "sl-hit"); if (c.alertStatus === "TARGET") cardEl.classList.add("target-hit"); if (c.alertStatus === "SL") cardEl.classList.add("sl-hit"); }
-          if (alertBox) { if (c.alertStatus === "TARGET") { alertBox.style.display = "block"; alertBox.className = "alert-banner target"; alertBox.textContent = `🎯 Target Price (₹${c.targetPrice}) Achieved!`; } else if (c.alertStatus === "SL") { alertBox.style.display = "block"; alertBox.className = "alert-banner sl"; alertBox.textContent = `🛑 Stop-Loss (₹${c.stopLoss}) Triggered!`; } else alertBox.style.display = "none"; }
-        }
-        return;
-      }
-
-      const items = state.trades.filter(t => (status === "ALL" || t.status === status) && (!q || t.symbol.includes(q)));
-      if (!items.length) { wrap.innerHTML = `<div style="text-align:center; padding:16px; color:#64748b;">No holdings found.</div>`; return; }
-
-      wrap.innerHTML = items.map(t => {
-        const c = computeTrade(t), closed = t.status === "CLOSED", isCardHidden = !!collapsedCards[t.id];
-        let pnlText = `ID: ${fmt(c.bbNetPnl)}`, pnlCls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : "";
-        if (closed && c.totalPnl !== null) { pnlCls = c.totalPnl > 0 ? "profit" : c.totalPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.totalPnl)} (${fmtPct(c.totalPct)})`; }
-        else if (!closed && c.unrealizedPnl !== null) { pnlCls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; }
-
-        return `<div class="holding-card ${c.alertStatus === "TARGET" ? "target-hit" : c.alertStatus === "SL" ? "sl-hit" : ""}" id="card-${t.id}"><div class="hc-top"><div class="hc-title-wrap"><span class="hc-symbol">${t.symbol}</span><span class="badge ${closed ? "badge-closed" : "badge-open"}">${closed ? "CLOSED" : "HOLDING"}</span>${c.alertStatus === "TARGET" ? `<span class="badge badge-target">🎯 TARGET</span>` : ""}${c.alertStatus === "SL" ? `<span class="badge badge-sl">🛑 SL HIT</span>` : ""}<span id="mini-pnl-${t.id}" class="hc-mini-pnl ${pnlCls}">${pnlText}</span></div><button type="button" class="toggle-btn" onclick="toggleCardDetails('${t.id}')">${isCardHidden ? "Show" : "Hide"}</button></div><div class="hc-details ${isCardHidden ? "hidden" : ""}"><div id="alert-${t.id}" class="alert-banner ${c.alertStatus === "TARGET" ? "target" : "sl"}" style="display:${c.alertStatus ? "block" : "none"};">${c.alertStatus === "TARGET" ? `🎯 Target Price (₹${c.targetPrice}) Achieved!` : c.alertStatus === "SL" ? `🛑 Stop-Loss (₹${c.stopLoss}) Triggered!` : ""}</div><div class="hc-metrics"><div><span>Qty</span><strong>${c.totalQty}</strong></div><div><span>Actual Avg Buy</span><strong>${fmt(c.actualAvgBuy)}</strong></div><div><span>Price / Share (Eff)</span><strong>${fmt(c.pricePerShare)}</strong></div><div><span>Break-Even</span><strong>${closed ? "—" : fmt(c.breakEvenPrice)}</strong></div><div><span>Current P&amp;L</span><strong id="live-pnl-${t.id}" class="${pnlCls}">${pnlText}</strong></div></div>${!closed ? `<div class="cmp-row"><label for="cmp-${t.id}">CMP (നിലവിലെ വില ₹)</label><input id="cmp-${t.id}" data-cmp-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.cmp !== null ? c.cmp : ""}" oninput="updateCmp('${t.id}', this.value)" /></div><div class="tsl-row"><div class="tsl-box"><label for="tgt-${t.id}">Target ₹</label><input id="tgt-${t.id}" data-tsl-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.targetPrice !== null ? c.targetPrice : ""}" oninput="updateTargetSl('${t.id}', 'targetPrice', this.value)" /></div><div class="tsl-box"><label for="sl-${t.id}">Stop-Loss ₹</label><input id="sl-${t.id}" data-tsl-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.stopLoss !== null ? c.stopLoss : ""}" oninput="updateTargetSl('${t.id}', 'stopLoss', this.value)" /></div></div>` : ""}<div class="hc-sub">Holding Value: <strong>${fmt(c.effectiveHolding)}</strong> • Intraday Net: <strong>${fmt(c.bbNetPnl)}</strong>${closed ? ` • Sold: ₹${Number(t.sellPrice).toFixed(2)} (${t.sellDate})` : ""}</div><div class="hc-actions">${!closed ? `<button type="button" class="btn-sm btn-sell" onclick="openSellModal('${t.id}')">💰 വിൽക്കുക</button>` : ""}${!closed ? `<button type="button" class="btn-sm btn-bb" onclick="openBBModal('${t.id}')">🔄 Intraday</button>` : ""}${!closed ? `<button type="button" class="btn-sm btn-avg" onclick="openAvgModal('${t.id}')">➕ Add Qty</button>` : ""}<button type="button" class="btn-sm btn-del" onclick="deleteTrade('${t.id}')">🗑️ Delete</button></div></div></div>`;
-      }).join("");
-    }
-
-    function exportCSV() {
-      if (!state.trades.length && !state.standaloneIntraday.length) return alert("ഡൗൺലോഡ് ചെയ്യാൻ വിവരങ്ങളില്ല.");
-      const headers = ["Type", "Symbol", "Status", "Qty", "Actual Avg Buy", "Effective Price Per Share", "CMP", "Target", "Stop-Loss", "Break-Even", "Holding Value", "Unrealized P&L", "Realized / Intraday P&L", "Charges"];
-      const rows = state.trades.map(t => { const c = computeTrade(t); return ["HOLDING", t.symbol, t.status, c.totalQty, c.actualAvgBuy.toFixed(2), c.pricePerShare.toFixed(2), c.cmp !== null ? c.cmp.toFixed(2) : "", c.targetPrice !== null ? c.targetPrice.toFixed(2) : "", c.stopLoss !== null ? c.stopLoss.toFixed(2) : "", c.breakEvenPrice.toFixed(2), c.effectiveHolding.toFixed(2), c.unrealizedPnl !== null ? c.unrealizedPnl.toFixed(2) : "", (t.status === "CLOSED" ? c.totalPnl : c.bbNetPnl).toFixed(2), c.allCharges.toFixed(2)].join(","); });
-      state.standaloneIntraday.forEach(s => { const ep = Number(s.entryPrice) || Number(s.buyPrice) || 0, xp = Number(s.exitPrice) || Number(s.sellPrice) || 0; rows.push(["INTRADAY", s.symbol, s.status || "CLOSED", s.qty, ep.toFixed(2), ep.toFixed(2), xp.toFixed(2), "", "", (Number(s.breakEven) || 0).toFixed(2), "0.00", "", (Number(s.netPnl) || 0).toFixed(2), (Number(s.charges) || 0).toFixed(2)].join(",")); });
-      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `nifty-real-pnl-${today()}.csv`; a.click(); URL.revokeObjectURL(url);
-    }
-
+    function renderSuperReport() { const tbody = document.getElementById("superReportBody"); if (!state.trades.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:14px; color:#64748b;">No stocks added yet.</td></tr>`; return; } tbody.innerHTML = state.trades.map(t => { const c = computeTrade(t), closed = t.status === "CLOSED", isOpen = !!expandedReportLots[t.id]; let pnlHtml = "—", cls = ""; if (closed && c.totalPnl !== null) { cls = c.totalPnl > 0 ? "profit" : c.totalPnl < 0 ? "loss" : ""; pnlHtml = `${fmt(c.totalPnl)}<br><small>(${fmtPct(c.totalPct)})</small>`; } else if (!closed && c.unrealizedPnl !== null) { cls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; pnlHtml = `${fmt(c.unrealizedPnl)}<br><small>(${fmtPct(c.unrealizedPct)})</small>`; } else if (!closed) { cls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : ""; pnlHtml = `ID: ${fmt(c.bbNetPnl)}`; } const mainRow = `<tr><td><strong>${t.symbol}</strong><br><button type="button" class="btn-lots" onclick="toggleReportLots('${t.id}')">${isOpen ? "Hide Lots" : `Lots (${c.lots.length})`}</button></td><td>${c.totalQty}</td><td>Avg ₹${c.actualAvgBuy.toFixed(2)}<br><small>Eff ₹${c.pricePerShare.toFixed(2)}</small></td><td>${closed ? "—" : `₹${c.breakEvenPrice.toFixed(2)}`}</td><td><span class="${cls}">${pnlHtml}</span></td></tr>`; const lotsRow = isOpen ? `<tr class="report-lots-row"><td colspan="5">${buildReportLotsBox(t, c)}</td></tr>` : ""; return mainRow + lotsRow; }).join(""); }
+    function renderStandaloneIdList() { const wrap = document.getElementById("standaloneIdList"); if (!state.standaloneIntraday.length) { wrap.innerHTML = `<div style="text-align:center; padding:10px; font-size:0.78rem; color:#64748b;">No intraday trades logged yet.</div>`; return; } const openItems = state.standaloneIntraday.filter(x => x.status === "OPEN"), closedItems = state.standaloneIntraday.filter(x => x.status !== "OPEN"); let html = ""; if (openItems.length) html += `<div class="id-group-title">Open Intraday Positions (${openItems.length})</div>` + openItems.map(item => { const side = item.side || "BUY", beVal = Number(item.breakEven) || calcIntradayBreakEven(side, item.qty, item.entryPrice).breakEven, slText = side === "SELL" ? `SL ≤ ₹${beVal.toFixed(2)}` : `SL ≥ ₹${beVal.toFixed(2)}`; return `<div class="id-log-item open-pos"><div><strong>${item.symbol}</strong> <span class="badge badge-open">${side} OPEN</span> (${item.qty} Qty)<div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} • <strong style="color:var(--amber)">BE: ₹${beVal.toFixed(2)} (${slText})</strong></div></div><div class="id-close-box"><input id="sid-exit-${item.id}" type="number" step="0.01" min="0.01" placeholder="${side === "SELL" ? "Re-buy ₹" : "Sell ₹"}" /><button type="button" class="btn-green" style="padding:5px 9px; font-size:0.74rem;" onclick="closeStandaloneId('${item.id}')">Close</button><button type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.74rem;" onclick="openCloseIdModal('${item.id}')">Modal</button><button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button></div></div>`; }).join(""); if (closedItems.length) html += `<div class="id-group-title">Closed Intraday Trades (${closedItems.length})</div>` + closedItems.map(item => { const side = item.side || "BUY", cls = item.netPnl > 0 ? "profit" : item.netPnl < 0 ? "loss" : ""; return `<div class="id-log-item"><div><strong>${item.symbol}</strong> <span class="badge badge-closed">${side} CLOSED</span> (${item.qty} Qty)<div class="id-log-meta">${item.date} • Entry ₹${Number(item.entryPrice).toFixed(2)} → Exit ₹${Number(item.exitPrice).toFixed(2)} • Chg ₹${Number(item.charges || 0).toFixed(2)}</div></div><div style="display:flex; align-items:center; gap:8px;"><span class="${cls}">${fmt(item.netPnl)}</span><button type="button" class="btn-del" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteStandaloneId('${item.id}')">×</button></div></div>`; }).join(""); wrap.innerHTML = html; }
+    function renderHoldingsCards(skipIfFocused = false) { const status = document.getElementById("statusFilter").value, q = document.getElementById("symbolSearch").value.trim().toUpperCase(), wrap = document.getElementById("holdingsList"); if (skipIfFocused && document.activeElement && (document.activeElement.dataset.cmpInput || document.activeElement.dataset.tslInput)) { const activeId = document.activeElement.dataset.cmpInput || document.activeElement.dataset.tslInput, t = state.trades.find(x => x.id === activeId); if (t) { const c = computeTrade(t), target = document.getElementById(`live-pnl-${activeId}`), mini = document.getElementById(`mini-pnl-${activeId}`), alertBox = document.getElementById(`alert-${activeId}`), cardEl = document.getElementById(`card-${activeId}`); let txt = `ID: ${fmt(c.bbNetPnl)}`, cls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : ""; if (c.unrealizedPnl !== null) { cls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; txt = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; } if (target) { target.className = cls; target.textContent = txt; } if (mini) { mini.className = "hc-mini-pnl " + cls; mini.textContent = txt; } if (cardEl) { cardEl.classList.remove("target-hit", "sl-hit"); if (c.alertStatus === "TARGET") cardEl.classList.add("target-hit"); if (c.alertStatus === "SL") cardEl.classList.add("sl-hit"); } if (alertBox) { if (c.alertStatus === "TARGET") { alertBox.style.display = "block"; alertBox.className = "alert-banner target"; alertBox.textContent = `🎯 Target Price (₹${c.targetPrice}) Achieved!`; } else if (c.alertStatus === "SL") { alertBox.style.display = "block"; alertBox.className = "alert-banner sl"; alertBox.textContent = `🛑 Stop-Loss (₹${c.stopLoss}) Triggered!`; } else alertBox.style.display = "none"; } } return; } const items = state.trades.filter(t => (status === "ALL" || t.status === status) && (!q || t.symbol.includes(q))); if (!items.length) { wrap.innerHTML = `<div style="text-align:center; padding:16px; color:#64748b;">No holdings found.</div>`; return; } wrap.innerHTML = items.map(t => { const c = computeTrade(t), closed = t.status === "CLOSED", isCardHidden = !!collapsedCards[t.id]; let pnlText = `ID: ${fmt(c.bbNetPnl)}`, pnlCls = c.bbNetPnl > 0 ? "profit" : c.bbNetPnl < 0 ? "loss" : ""; if (closed && c.totalPnl !== null) { pnlCls = c.totalPnl > 0 ? "profit" : c.totalPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.totalPnl)} (${fmtPct(c.totalPct)})`; } else if (!closed && c.unrealizedPnl !== null) { pnlCls = c.unrealizedPnl > 0 ? "profit" : c.unrealizedPnl < 0 ? "loss" : ""; pnlText = `${fmt(c.unrealizedPnl)} (${fmtPct(c.unrealizedPct)})`; } return `<div class="holding-card ${c.alertStatus === "TARGET" ? "target-hit" : c.alertStatus === "SL" ? "sl-hit" : ""}" id="card-${t.id}"><div class="hc-top"><div class="hc-title-wrap"><span class="hc-symbol">${t.symbol}</span><span class="badge ${closed ? "badge-closed" : "badge-open"}">${closed ? "CLOSED" : "HOLDING"}</span>${c.alertStatus === "TARGET" ? `<span class="badge badge-target">🎯 TARGET</span>` : ""}${c.alertStatus === "SL" ? `<span class="badge badge-sl">🛑 SL HIT</span>` : ""}<span id="mini-pnl-${t.id}" class="hc-mini-pnl ${pnlCls}">${pnlText}</span></div><button type="button" class="toggle-btn" onclick="toggleCardDetails('${t.id}')">${isCardHidden ? "Show" : "Hide"}</button></div><div class="hc-details ${isCardHidden ? "hidden" : ""}"><div id="alert-${t.id}" class="alert-banner ${c.alertStatus === "TARGET" ? "target" : "sl"}" style="display:${c.alertStatus ? "block" : "none"};">${c.alertStatus === "TARGET" ? `🎯 Target Price (₹${c.targetPrice}) Achieved!` : c.alertStatus === "SL" ? `🛑 Stop-Loss (₹${c.stopLoss}) Triggered!` : ""}</div><div class="hc-metrics"><div><span>Qty</span><strong>${c.totalQty}</strong></div><div><span>Actual Avg Buy</span><strong>${fmt(c.actualAvgBuy)}</strong></div><div><span>Price / Share (Eff)</span><strong>${fmt(c.pricePerShare)}</strong></div><div><span>Break-Even</span><strong>${closed ? "—" : fmt(c.breakEvenPrice)}</strong></div><div><span>Current P&amp;L</span><strong id="live-pnl-${t.id}" class="${pnlCls}">${pnlText}</strong></div></div>${!closed ? `<div class="cmp-row"><label for="cmp-${t.id}">CMP (നിലവിലെ വില ₹)</label><input id="cmp-${t.id}" data-cmp-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.cmp !== null ? c.cmp : ""}" oninput="updateCmp('${t.id}', this.value)" /></div><div class="tsl-row"><div class="tsl-box"><label for="tgt-${t.id}">Target ₹</label><input id="tgt-${t.id}" data-tsl-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.targetPrice !== null ? c.targetPrice : ""}" oninput="updateTargetSl('${t.id}', 'targetPrice', this.value)" /></div><div class="tsl-box"><label for="sl-${t.id}">Stop-Loss ₹</label><input id="sl-${t.id}" data-tsl-input="${t.id}" type="number" min="0.01" step="0.01" value="${c.stopLoss !== null ? c.stopLoss : ""}" oninput="updateTargetSl('${t.id}', 'stopLoss', this.value)" /></div></div>` : ""}<div class="hc-sub">Holding Value: <strong>${fmt(c.effectiveHolding)}</strong> • Intraday Net: <strong>${fmt(c.bbNetPnl)}</strong>${closed ? ` • Sold: ₹${Number(t.sellPrice).toFixed(2)} (${t.sellDate})` : ""}</div><div class="hc-actions">${!closed ? `<button type="button" class="btn-sm btn-sell" onclick="openSellModal('${t.id}')">💰 വിൽക്കുക</button>` : ""}${!closed ? `<button type="button" class="btn-sm btn-bb" onclick="openBBModal('${t.id}')">🔄 Intraday</button>` : ""}${!closed ? `<button type="button" class="btn-sm btn-avg" onclick="openAvgModal('${t.id}')">➕ Add Qty</button>` : ""}<button type="button" class="btn-sm btn-del" onclick="deleteTrade('${t.id}')">🗑️ Delete</button></div></div></div>`; }).join(""); }
+    function exportCSV() { if (!state.trades.length && !state.standaloneIntraday.length) return alert("ഡൗൺലോഡ് ചെയ്യാൻ വിവരങ്ങളില്ല."); const headers = ["Type", "Symbol", "Status", "Qty", "Actual Avg Buy", "Effective Price Per Share", "CMP", "Target", "Stop-Loss", "Break-Even", "Holding Value", "Unrealized P&L", "Realized / Intraday P&L", "Charges"]; const rows = state.trades.map(t => { const c = computeTrade(t); return ["HOLDING", t.symbol, t.status, c.totalQty, c.actualAvgBuy.toFixed(2), c.pricePerShare.toFixed(2), c.cmp !== null ? c.cmp.toFixed(2) : "", c.targetPrice !== null ? c.targetPrice.toFixed(2) : "", c.stopLoss !== null ? c.stopLoss.toFixed(2) : "", c.breakEvenPrice.toFixed(2), c.effectiveHolding.toFixed(2), c.unrealizedPnl !== null ? c.unrealizedPnl.toFixed(2) : "", (t.status === "CLOSED" ? c.totalPnl : c.bbNetPnl).toFixed(2), c.allCharges.toFixed(2)].join(","); }); state.standaloneIntraday.forEach(s => { const ep = Number(s.entryPrice) || Number(s.buyPrice) || 0, xp = Number(s.exitPrice) || Number(s.sellPrice) || 0; rows.push(["INTRADAY", s.symbol, s.status || "CLOSED", s.qty, ep.toFixed(2), ep.toFixed(2), xp.toFixed(2), "", "", (Number(s.breakEven) || 0).toFixed(2), "0.00", "", (Number(s.netPnl) || 0).toFixed(2), (Number(s.charges) || 0).toFixed(2)].join(",")); }); const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `nifty-real-pnl-${today()}.csv`; a.click(); URL.revokeObjectURL(url); }
     function renderAll() { renderSummaryAndFunds(); renderWatchlist(); renderSuperReport(); renderHoldingsCards(); renderStandaloneIdList(); }
 
     document.getElementById("statusFilter").addEventListener("change", () => renderHoldingsCards());
